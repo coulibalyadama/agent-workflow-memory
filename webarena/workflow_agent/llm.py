@@ -48,4 +48,8 @@ def chat_with_page(build_messages, page, max_tokens=1024):
 
 
 def shorten(text, limit):
-    return text if len(text) <= limit else text[:limit] + "\n... (page truncated)"
+    """Cut the middle of a long page: menus are at the top, sidebar links at the end."""
+    if len(text) <= limit:
+        return text
+    end = limit // 4
+    return f"{text[: limit - end]}\n... (middle of the page removed) ...\n{text[-end:]}"

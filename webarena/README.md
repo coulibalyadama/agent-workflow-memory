@@ -19,6 +19,7 @@ For each task, in order:
 | `workflow_agent/results.py` | the results: summary table, AWM against the baseline |
 | `workflow_agent/llm.py` | calls to the model server |
 | `workflow_agent/prompts.py` | all prompts |
+| `slurm/` | scripts for a Slurm cluster, and the Reddit site without Docker |
 | `reddit.sh` | starts a clean copy of the Reddit site (Docker) |
 | `tests/` | end-to-end tests with a fake site and a fake model |
 
@@ -82,6 +83,49 @@ If a run stops, start the same `python run.py` command again, **without** `./red
 where it stopped. Try `--limit 5` first. Results are in `results/<run>/`: `tasks.jsonl` has every step,
 `memory.txt` has the learned workflows.
 
+## On a Slurm cluster (P100)
+
+Two machines work together:
+
+- **gpu3** runs the Reddit site with Singularity (no Docker, no administrator rights, no GPU).
+- **a P100 node** runs Qwen (8-bit, with llama.cpp: the P100 is too old for vLLM) and the agent. The job
+  reaches the site through an SSH tunnel.
+
+Change the names, ports and modules in `slurm/config.sh`.
+
+**Once**, on the machine where you submit jobs, install everything and check that SSH to gpu3 needs no password:
+
+```bash
+bash slurm/setup.sh
+```
+
+```bash
+ssh -o BatchMode=yes gpu3 hostname
+```
+
+**For each experiment**, start a clean site on gpu3 (the first time, this downloads 4.6 GB):
+
+```bash
+bash slurm/reddit_singularity.sh start
+```
+
+Then submit the job. First the baseline:
+
+```bash
+sbatch slurm/awm.sbatch --memory none
+```
+
+When it is finished, `start` a clean site again, then:
+
+```bash
+sbatch slurm/awm.sbatch --memory lm
+```
+
+`reddit_singularity.sh stop` stops the site; `resume` starts it again with the changes made so far.
+
+Never run the two jobs at the same time: they would change the same website. If a job reaches its time
+limit or loses the connection, submit the same command again without resetting the site; it continues where it stopped.
+
 ## Options
 
 | Option | Meaning |
@@ -99,7 +143,8 @@ numbers directly with the paper's GPT-4 results.
 
 - The judge's verdicts reach the memory. In the original `pipeline.py`, the judge and `induce_prompt.py` use different file names by default, so they don't.
 - Memory starts empty. The original ships with example solutions already filled in.
-- Pages are text only; no screenshots.
+- Pages are text only; no screenshots. Repeated text is removed, and only the middle of very long pages is cut.
+- The Reddit site is the smaller official image from WebArena-Verified (4.6 GB instead of about 50 GB).
 - The agent can also open a URL, go back, and report a task as impossible.
 - The agent sees its earlier reasoning, not only its earlier actions.
 - The judge reads the final page, not only the agent's last thought.

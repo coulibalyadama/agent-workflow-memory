@@ -119,6 +119,12 @@ def test_long_page_is_shortened(servers, monkeypatch):
     assert agent.choose_action("Change bio", page, [], "")[1] == "click('7')"
 
 
+def test_end_of_long_page_is_kept():
+    page = "top\n" + "x" * 100_000 + "\n[9] link 'Edit biography'"
+    short = llm.shorten(page, 1000)
+    assert short.startswith("top") and short.endswith("'Edit biography'") and len(short) < 1100
+
+
 def test_parse():
     assert agent.parse("<reason>r</reason><action>\n```\nclick('1')\n```\n</action>") == ("r", "click('1')")
     for bad in ("no tags", "<action></action>", "<action>explode('1')</action>"):

@@ -17,7 +17,10 @@ def action_set():
 def page_text(obs):
     from browsergym.utils.obs import flatten_axtree_to_str
 
-    return f"URL: {obs['url']}\n{flatten_axtree_to_str(obs['axtree_object'])}"
+    tree = flatten_axtree_to_str(obs["axtree_object"])
+    # The browser repeats every text as InlineTextBox lines: about a quarter of the page.
+    lines = [line for line in tree.split("\n") if not line.lstrip().startswith("InlineTextBox ")]
+    return f"URL: {obs['url']}\n" + "\n".join(lines)
 
 
 def parse(reply):
