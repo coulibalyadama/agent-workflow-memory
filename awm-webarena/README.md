@@ -85,46 +85,35 @@ where it stopped. Try `--limit 5` first. Results are in `results/<run>/`: `tasks
 
 ## On a Slurm cluster (P100)
 
-Two machines work together:
+One job runs everything on one P100 node: the Reddit site (with Apptainer: no Docker, no administrator
+rights), Qwen (8-bit, with llama.cpp: the P100 is too old for vLLM) and the agent. Modules and folders are
+in `slurm/config.sh`. Submit from the project folder.
 
-- **gpu3** runs the Reddit site with Singularity (no Docker, no administrator rights, no GPU).
-- **a P100 node** runs Qwen (8-bit, with llama.cpp: the P100 is too old for vLLM) and the agent. The job
-  reaches the site through an SSH tunnel.
-
-Change the names, ports and modules in `slurm/config.sh`.
-
-**Once**, on the machine where you submit jobs, install everything and check that SSH to gpu3 needs no password:
+Install, **once** (needs about 17 GB in your home folder):
 
 ```bash
-bash slurm/setup.sh
+sbatch slurm/setup.sbatch
 ```
+
+Try 5 tasks:
 
 ```bash
-ssh -o BatchMode=yes gpu3 hostname
+sbatch slurm/awm.sbatch --memory none --limit 5 --name trial
 ```
 
-**For each experiment**, start a clean site on gpu3 (the first time, this downloads 4.6 GB):
-
-```bash
-bash slurm/reddit_singularity.sh start
-```
-
-Then submit the job. First the baseline:
+Then the baseline and AWM. You can submit both at once; they run one after the other:
 
 ```bash
 sbatch slurm/awm.sbatch --memory none
 ```
 
-When it is finished, `start` a clean site again, then:
-
 ```bash
 sbatch slurm/awm.sbatch --memory lm
 ```
 
-`reddit_singularity.sh stop` stops the site; `resume` starts it again with the changes made so far.
-
-Never run the two jobs at the same time: they would change the same website. If a job reaches its time
-limit or loses the connection, submit the same command again without resetting the site; it continues where it stopped.
+Each job starts with a clean site and deletes it at the end. If a job reaches its time limit, submit the
+same command again: finished tasks are kept, but the site is clean again, without the changes made by the
+earlier tasks.
 
 ## Options
 

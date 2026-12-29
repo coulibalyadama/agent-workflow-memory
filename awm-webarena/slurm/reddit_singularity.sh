@@ -5,7 +5,9 @@
 #   bash slurm/reddit_singularity.sh stop
 # Uses about 20 GB on the machine's local disk (SITE_DIR). The first start downloads 4.6 GB.
 set -euo pipefail
+command -v singularity >/dev/null || singularity() { apptainer "$@"; }   # same program, new name
 IMAGE=docker://am1n3e/webarena-verified-reddit:0.1.0
+SITE_IMAGE=${SITE_IMAGE:-}   # the same image, already downloaded (used by the Slurm jobs)
 SITE_DIR=${SITE_DIR:-/tmp/$USER-webarena}
 PORT=${PORT:-9999}      # the website; the database uses PORT+1. Both are visible from this machine only.
 NAME=awm-reddit
@@ -97,10 +99,20 @@ case "${1:-}" in
     start)
         stop
         mkdir -p "$SITE_DIR" && chmod 700 "$SITE_DIR"
+        if [ -n "$SITE_IMAGE" ]; then
+            echo "Unpacking a clean site..."
+            rm -rf "$LIVE"
+            singularity build --sandbox "$LIVE" "$SITE_IMAGE" 2>"$SITE_DIR/singularity.log" ||
+                { cat "$SITE_DIR/singularity.log" >&2; exit 1; }
+            chmod -R u+rwX "$LIVE"
+            start
+            exit
+        fi
         if [ ! -d "$CLEAN" ]; then
             export SINGULARITY_CACHEDIR=$SITE_DIR/cache SINGULARITY_TMPDIR=$SITE_DIR/tmp
             rm -rf "$CLEAN.part" && mkdir -p "$SINGULARITY_TMPDIR"
             singularity build --sandbox "$CLEAN.part" "$IMAGE"
+            chmod -R u+rwX "$CLEAN.part"  # otherwise some folders cannot be deleted later
             mv "$CLEAN.part" "$CLEAN"
             rm -rf "$SINGULARITY_CACHEDIR" "$SINGULARITY_TMPDIR"
         fi
@@ -108,6 +120,11 @@ case "${1:-}" in
         rm -rf "$LIVE" && cp -a "$CLEAN" "$LIVE"
         start ;;
     resume) stop; [ -d "$LIVE" ] || { echo "Nothing to resume; use: $0 start" >&2; exit 1; }; start ;;
-    stop) stop; echo "Stopped." ;;
+    stop)
+        if [ -n "$(singularity instance list 2>/dev/null | awk -v name="$NAME" '$1 == name')" ]; then
+            stop; echo "Stopped on $(hostname)."
+        else
+            echo "The site is not running on $(hostname). Run this on the machine where you started it."
+        fi ;;
     *) sed -n '2,6p' "$0"; exit 1 ;;
 esac
