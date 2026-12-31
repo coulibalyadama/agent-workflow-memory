@@ -1,0 +1,38 @@
+Based on the provided tasks from the Qatar Airways website, here are the extracted common workflows. These workflows represent reusable sub-routines for booking flights, searching for trip status, and booking hotels.
+
+## search_and_book_flight
+Given that you are on the Qatar Airways flight search page, this workflow searches for flights between two cities, selects a specific date, chooses the trip type (one-way or round-trip), and displays the available flight options.
+[textbox]  From Autocomplete selection. Enter your place. -> TYPE: {origin-city}
+[strong]  {origin-city} -> CLICK
+[textbox]  To Autocomplete selection. Enter your place. -> TYPE: {destination-city}
+[strong]  {destination-city} -> CLICK
+[option]  {trip-type} -> CLICK
+[gridcell]  {travel-date} -> CLICK
+[button]  Continue -> CLICK
+[button]  Show flights -> CLICK
+
+## retrieve_booking_details
+Given that you are on the Qatar Airways "My Trips" page, this workflow retrieves specific booking information using a booking reference number and a passenger's last name.
+[tab]  My Trips -> CLICK
+[textbox]  booking reference -> TYPE: {booking-reference}
+[textbox]  last name -> TYPE: {passenger-last-name}
+[button]  Retrieve booking -> CLICK
+
+## book_hotel_with_filters
+Given that you are on the Qatar Airways hotel booking page, this workflow searches for a hotel in a specific destination for a defined date range, adjusts the number of guests/rooms, and sorts the results by price to find the cheapest option.
+[button]  Book -> CLICK
+[link]  Hotels -> CLICK
+[searchbox]  Type your destination -> TYPE: {destination-city}
+[option]  {destination-option} -> CLICK
+[checkbox]  {start-date} -> CLICK
+[gridcell]  {end-date} -> CLICK
+[button]  Search -> CLICK
+[button]  {guest-config} -> CLICK
+[button]  Done -> CLICK
+[span]   -> CLICK
+[span]   -> CLICK
+[span]   -> CLICK
+[link]  See availability -> CLICK
+[button]  Reserve -> CLICK
+[button]  Sort by:Our Top Picks -> CLICK
+[span]  Price (lowest first) -> CLICK

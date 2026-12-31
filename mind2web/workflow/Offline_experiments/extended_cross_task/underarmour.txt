@@ -1,0 +1,45 @@
+Based on the analysis of the 12 queries provided for the Under Armour shopping website, here are the extracted common workflows. These workflows represent reusable sub-routines for navigating categories, applying filters, sorting results, and interacting with products.
+
+## navigate_category_hierarchy
+Given that you are on the Under Armour homepage, this workflow navigates through the main category menu (Gender, Category, Sub-category) to reach a specific product page.
+[menuitem]  {gender} -> CLICK
+[link]  {category} -> CLICK
+[link]  {subcategory} -> CLICK
+
+## filter_by_size
+Given that you are on a product listing page, this workflow applies a size filter to narrow down results.
+[div]  Size -> CLICK
+[link]  {size} -> CLICK
+
+## filter_by_color
+Given that you are on a product listing page, this workflow applies a color filter to narrow down results.
+[div]  Color -> CLICK
+[link]  Refine by color: {color} -> CLICK
+
+## sort_by_price_low_to_high
+Given that you are on a product listing page, this workflow sorts the displayed items from lowest price to highest price.
+[span]  Now Trending -> CLICK
+[li]  Price (Low - High) -> CLICK
+
+## add_item_to_wishlist
+Given that you are on a product listing page, this workflow adds a specific product to the user's wishlist.
+[button]  Add to Wish List -> CLICK
+
+## add_item_to_cart
+Given that you are on a product detail page, this workflow adds the selected item to the shopping bag/cart.
+[button]  Add to Bag -> CLICK
+
+## apply_new_arrivals_filter
+Given that you are on a product listing page, this workflow filters the results to show only newly arrived items.
+[link]  New flame Icon -> CLICK
+
+## navigate_to_size_guide
+Given that you are on the homepage, this workflow navigates to the specific size guide page for a gender and product type.
+[link]  Size Guide -> CLICK
+[link]  {gender} -> CLICK
+[link]  {product-type} -> CLICK
+
+## sign_up_newsletter
+Given that you are on the homepage, this workflow subscribes the user to the newsletter.
+[textbox]  Email Address * -> TYPE: {email-address}
+[button]  Sign Up -> CLICK

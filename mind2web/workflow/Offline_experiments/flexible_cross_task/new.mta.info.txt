@@ -1,0 +1,107 @@
+Based on the analysis of the 17 queries provided for the MTA website, here are the extracted common workflows. These workflows represent reusable sub-routines for navigating the site, entering data, configuring preferences, and executing searches.
+
+## navigate_to_section
+Given that you are on the MTA homepage, this workflow navigates to a specific main section of the website (e.g., Schedules, Fares, Careers).
+[span]  Menu -> CLICK
+[span]  {menu-category} -> CLICK
+[link]  {section-name} -> CLICK
+
+## enter_origin_destination
+Given that you are on a travel planning or schedule search page, this workflow enters the starting point and the ending point for a journey.
+[searchbox]  From -> TYPE: {origin-input}
+[listitem]  {origin-selection} -> CLICK
+[searchbox]  To -> CLICK
+[div]  Recent Stations -> CLICK
+[searchbox]  To -> TYPE: {destination-input}
+[span]  {destination-selection} -> CLICK
+
+## configure_travel_preferences
+Given that you are on a travel planning page, this workflow opens the preferences modal and selects specific travel modes (Rail, Bus, etc.) or trip constraints (Accessible, Minimize Walking).
+[button]  Open Travel Preferences modal. -> CLICK
+[label]  {preference-label-1} -> CLICK
+[label]  {preference-label-2} -> CLICK
+[button]  Done button - Press enter key to submit travel pre... -> CLICK
+
+## set_travel_time
+Given that you are on a travel planning or schedule search page, this workflow sets a specific departure time or date for the trip.
+[button]  Leave now Change Time -> CLICK
+[textbox]  Select date (format month/day/year) -> CLICK
+[button]  {date-input} -> CLICK
+[link]  {date-selection} -> CLICK
+[select]  {hour-select} -> SELECT: {hour}
+[select]  {minute-select} -> SELECT: {minute}
+[select]  {ampm-select} -> SELECT: {ampm}
+[button]  {final-date-button} -> CLICK
+[link]  Find Schedules -> CLICK
+
+## filter_trip_by_criteria
+Given that you are on a results page or a search page with sorting options, this workflow filters the results based on a specific criterion (e.g., Fastest, Accessible, Walking distance).
+[tab]  {filter-criterion} -> CLICK
+[tab]  {filter-criterion} -> CLICK
+
+## submit_search_form
+Given that you are on a search page with all parameters filled, this workflow submits the form to generate results.
+[link]  Plan my Trip - Press enter key to submit the form ... -> CLICK
+
+## select_date_from_calendar
+Given that you are on a schedule search page, this workflow selects a specific date from the calendar interface.
+[button]  {calendar-button} -> CLICK
+[link]  {date-selection} -> CLICK
+
+## select_vehicle_type
+Given that you are on a fare or toll lookup page, this workflow selects the specific vehicle type to view rates.
+[span]  {vehicle-category} -> CLICK
+[span]  {vehicle-subtype} -> CLICK
+
+## download_document
+Given that you are on a page containing downloadable resources, this workflow locates and clicks the link to download a specific document.
+[span]  Menu -> CLICK
+[link]  {menu-item} -> CLICK
+[div]  {content-section} -> CLICK
+[link]  {download-link-text} -> CLICK
+
+## search_careers_by_location
+Given that you are on the careers page, this workflow searches for open positions within a specific location.
+[link]  Careers -> CLICK
+[link]  See all open MTA positions. -> CLICK
+[textbox]  Enter a Location -> TYPE: {location-input}
+[button]  Search -> CLICK
+[link]  {job-category} -> CLICK
+
+## filter_events_by_location_category_date
+Given that you are on the events page, this workflow filters events by location, category, and date.
+[span]  Special events -> CLICK
+[DisclosureTriangle]  All locations -> CLICK
+[li]  {location} -> CLICK
+[DisclosureTriangle]  All Categories -> CLICK
+[li]  {category} -> CLICK
+[DisclosureTriangle]  All Dates -> CLICK
+[li]  {date-range} -> CLICK
+[link]  Apply -> CLICK
+
+
+# State-Aware Workflow Utilization
+
+Treat the workflows above as flexible guidelines,
+not mandatory action sequences.
+
+When predicting the next action:
+
+1. Determine whether a workflow is applicable to
+   the current task and environment observation.
+
+2. Consider previous actions and the current state
+   before selecting a workflow step.
+
+3. Skip workflow steps that are already completed,
+   unnecessary, or inappropriate for the current state.
+
+4. If the current observation offers a more direct
+   action toward the user's objective, prioritize it
+   over the prescribed workflow sequence.
+
+5. Adapt or disregard workflow guidance when it
+   conflicts with the current observation or task.
+
+Continue to follow the original action space and
+required output format.
