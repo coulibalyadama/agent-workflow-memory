@@ -1,0 +1,30 @@
+{
+  "cross_encoder": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "cross_encoder_revision": null,
+  "device": "cpu",
+  "max_length": 512,
+  "context": "task_objective_and_previous_actions",
+  "workflow_retrieval_k": 3,
+  "original_candidate_pool": 50,
+  "aggregation": "maximum",
+  "mindact_weight": 0.7,
+  "workflow_weight": 0.3,
+  "final_candidate_pool": 5,
+  "score_normalization": "none",
+  "cross_encoder_activation": "sigmoid",
+  "development_website": "imdb",
+  "evaluation_websites": [
+    "foxsports",
+    "ign",
+    "gamestop",
+    "kohls",
+    "underarmour",
+    "flightaware",
+    "qatarairways",
+    "new.mta.info"
+  ],
+  "evaluation_tasks": 39,
+  "evaluation_actions": 242,
+  "torch_version": "2.14.1+cpu",
+  "sentence_transformers_version": "5.7.0"
+}

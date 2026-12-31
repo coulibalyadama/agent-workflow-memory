@@ -1,0 +1,9 @@
+{
+    "configuration": "awm_offline",
+    "num_tasks": 44,
+    "num_actions": 259,
+    "element_acc": 50.19305019305019,
+    "action_f1": 57.931527931527924,
+    "step_success": 42.084942084942085,
+    "success": 2.272727272727273
+}

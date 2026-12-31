@@ -1,0 +1,3 @@
+configuration,num_tasks,num_actions,element_accuracy,action_f1,step_success_rate,task_success_rate,correct_elements,successful_steps,successful_tasks
+baseline,5,17,35.294117647058826,55.88235294117647,29.411764705882355,0.0,6,5,0
+awm,5,17,47.05882352941176,52.94117647058824,41.17647058823529,0.0,8,7,0

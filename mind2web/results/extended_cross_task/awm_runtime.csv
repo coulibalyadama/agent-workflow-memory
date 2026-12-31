@@ -1,0 +1,10 @@
+website,configuration,num_tasks,num_actions,elapsed_seconds
+imdb,awm_offline,5,17,48.06705014599993
+foxsports,awm_offline,5,20,69.54664316800017
+ign,awm_offline,4,19,49.48890252000001
+gamestop,awm_offline,5,32,141.5071088499999
+kohls,awm_offline,8,53,185.24328666400015
+underarmour,awm_offline,4,38,130.59525217199962
+flightaware,awm_offline,4,23,101.10274206299982
+qatarairways,awm_offline,4,25,75.82169674499983
+new.mta.info,awm_offline,5,32,162.64799702399978

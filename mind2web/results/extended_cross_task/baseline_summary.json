@@ -1,0 +1,9 @@
+{
+    "configuration": "baseline",
+    "num_tasks": 44,
+    "num_actions": 259,
+    "element_acc": 44.4015444015444,
+    "action_f1": 56.15780615780616,
+    "step_success": 36.67953667953668,
+    "success": 2.272727272727273
+}

@@ -1,0 +1,10 @@
+website,configuration,num_tasks,num_actions,elapsed_seconds
+imdb,baseline,5,17,40.17923200699988
+foxsports,baseline,5,20,65.22020965800016
+ign,baseline,4,19,40.801084342000195
+gamestop,baseline,5,32,119.36181757400004
+kohls,baseline,8,53,159.03893757000014
+underarmour,baseline,4,38,118.52709763200005
+flightaware,baseline,4,23,89.30587862799985
+qatarairways,baseline,4,25,67.88796148000029
+new.mta.info,baseline,5,32,138.14981556899966

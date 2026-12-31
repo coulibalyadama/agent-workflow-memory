@@ -1,0 +1,6 @@
+baseline_error_type,successful_step,element_selection_error,action_prediction_error,combined_error,exact_match_discrepancy
+successful_step,92,2,0,1,0
+element_selection_error,11,27,0,4,0
+action_prediction_error,1,0,18,1,0
+combined_error,5,3,3,7,0
+exact_match_discrepancy,0,0,0,0,0

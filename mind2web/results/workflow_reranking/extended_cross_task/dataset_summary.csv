@@ -1,0 +1,9 @@
+domain,website,num_tasks,num_actions,workflow_steps,original_covered_actions,original_coverage_pct
+Entertainment,foxsports,5,20,13,15,75.0
+Entertainment,ign,4,19,12,10,52.63157894736842
+Shopping,gamestop,5,32,27,24,75.0
+Shopping,kohls,8,53,29,32,60.37735849056604
+Shopping,underarmour,4,38,17,24,63.1578947368421
+Travel,flightaware,4,23,23,17,73.91304347826087
+Travel,qatarairways,4,25,28,16,64.0
+Travel,new.mta.info,5,32,46,25,78.125
