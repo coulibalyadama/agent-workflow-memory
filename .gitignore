@@ -37,3 +37,12 @@ wheels/
 /mind2web/results/Qwen/
 /mind2web/results/**/Qwen/
 *.bak
+
+# Reproduced offline experiments
+/mind2web/results/reproduced/
+
+# Dataset download cache
+/mind2web/data/.cache/
+
+# Temporary preparation files
+*.json.tmp
