@@ -7,9 +7,9 @@ import tiktoken
 logger = logging.getLogger("main")
 
 import openai
-openai.api_key = os.environ["OPENAI_API_KEY"]
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 from openai import OpenAI
-client = OpenAI()
+client = OpenAI() if os.environ.get("OPENAI_API_KEY") else None
 
 
 def num_tokens_from_messages(messages, model):
@@ -161,3 +161,50 @@ def extract_from_response(response: str, backtick="```") -> str:
         extracted_string = ""
 
     return extracted_string
+
+
+# Local Qwen backend integration
+from utils import qwen_backend
+
+QWEN_MODEL = "Qwen/Qwen3.5-9B"
+MAX_TOKENS[QWEN_MODEL] = 8192
+
+_original_count_tokens = num_tokens_from_messages
+_original_generate_response = generate_response
+
+
+def num_tokens_from_messages(messages, model):
+    if model == QWEN_MODEL:
+        return qwen_backend.count_tokens(messages)
+
+    return _original_count_tokens(messages, model)
+
+
+def generate_response(
+    messages,
+    model,
+    temperature,
+    stop_tokens=None,
+    use_tools=False,
+    max_new_tokens=256
+):
+    if model == QWEN_MODEL:
+        if use_tools:
+            raise NotImplementedError(
+                "Tool calling is not supported."
+            )
+
+        return qwen_backend.generate_response(
+            messages=messages,
+            temperature=temperature,
+            max_new_tokens=max_new_tokens,
+            stop_tokens=stop_tokens
+        )
+
+    return _original_generate_response(
+        messages,
+        model,
+        temperature,
+        stop_tokens,
+        use_tools
+    )
