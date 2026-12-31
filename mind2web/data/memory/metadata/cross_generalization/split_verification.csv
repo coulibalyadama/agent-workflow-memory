@@ -1,3 +1,0 @@
-split,shared_task_ids,shared_websites,shared_domains,unseen_websites,unseen_domains,verification_passed
-test_website,0,0,3,10,0,True
-test_domain,0,0,0,54,2,True
