@@ -1,0 +1,10 @@
+{
+    "total_exemplars": 1009,
+    "total_training_tasks": 1009,
+    "total_test_tasks": 252,
+    "exact_training_matches": 1003,
+    "resolved_prefix_matches": 6,
+    "unresolved_exemplars": 0,
+    "exact_test_identity_overlap": 0,
+    "audit_scope": "Task identities, not full trajectories"
+}

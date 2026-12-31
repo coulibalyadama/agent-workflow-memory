@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "quantization": "4-bit NF4",
+  "benchmark": "test_website",
+  "temperature": 0.0,
+  "top_k_elements": 5,
+  "previous_top_k_elements": 3,
+  "retrieve_top_k": 1,
+  "mode": "memory",
+  "seed": 42,
+  "seed_reset": "per_task",
+  "num_tasks": 177,
+  "num_actions": 1373,
+  "num_websites": 10,
+  "workflow_assignment_seed": 42,
+  "workflow_assignment_level": "website",
+  "workflow_sampling": "uniform_with_replacement",
+  "workflow_domain_constraint": "same_domain",
+  "workflow_assignment_path": "data/metadata/cross_generalization/cross_website_workflow_assignment.csv",
+  "prepared_data_dir": "data/prepared/cross_website",
+  "workflow_dir": "workflow/offline_experiments/extended_cross_task",
+  "log_dir": "results/cross_website",
+  "configurations": {
+    "baseline": {
+      "workflow_memory": false,
+      "retrieve_top_k": 1,
+      "suffix": "baseline"
+    },
+    "awm": {
+      "workflow_memory": true,
+      "retrieve_top_k": 1,
+      "suffix": "awm"
+    }
+  }
+}

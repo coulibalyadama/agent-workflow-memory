@@ -1,0 +1,99 @@
+{
+    "benchmark": "test_task",
+    "experiment": "extended_cross_task",
+    "selection_criteria": {
+        "min_train_tasks": 10,
+        "min_test_tasks": 4,
+        "websites_per_domain": 3,
+        "ranking": "ascending average test actions",
+        "tie_breaker": "website name",
+        "include_all_test_tasks": true
+    },
+    "num_websites": 9,
+    "num_train_tasks": 131,
+    "num_test_tasks": 44,
+    "num_test_actions": 259,
+    "websites": [
+        {
+            "domain": "Entertainment",
+            "subdomain": "Movie",
+            "website": "imdb",
+            "train_tasks": 18,
+            "test_tasks": 5,
+            "test_actions": 17,
+            "avg_test_actions": 3.4
+        },
+        {
+            "domain": "Entertainment",
+            "subdomain": "Sports",
+            "website": "foxsports",
+            "train_tasks": 11,
+            "test_tasks": 5,
+            "test_actions": 20,
+            "avg_test_actions": 4.0
+        },
+        {
+            "domain": "Entertainment",
+            "subdomain": "Game",
+            "website": "ign",
+            "train_tasks": 14,
+            "test_tasks": 4,
+            "test_actions": 19,
+            "avg_test_actions": 4.75
+        },
+        {
+            "domain": "Shopping",
+            "subdomain": "Speciality",
+            "website": "gamestop",
+            "train_tasks": 19,
+            "test_tasks": 5,
+            "test_actions": 32,
+            "avg_test_actions": 6.4
+        },
+        {
+            "domain": "Shopping",
+            "subdomain": "Department",
+            "website": "kohls",
+            "train_tasks": 15,
+            "test_tasks": 8,
+            "test_actions": 53,
+            "avg_test_actions": 6.62
+        },
+        {
+            "domain": "Shopping",
+            "subdomain": "Fashion",
+            "website": "underarmour",
+            "train_tasks": 12,
+            "test_tasks": 4,
+            "test_actions": 38,
+            "avg_test_actions": 9.5
+        },
+        {
+            "domain": "Travel",
+            "subdomain": "Other",
+            "website": "flightaware",
+            "train_tasks": 12,
+            "test_tasks": 4,
+            "test_actions": 23,
+            "avg_test_actions": 5.75
+        },
+        {
+            "domain": "Travel",
+            "subdomain": "Airlines",
+            "website": "qatarairways",
+            "train_tasks": 13,
+            "test_tasks": 4,
+            "test_actions": 25,
+            "avg_test_actions": 6.25
+        },
+        {
+            "domain": "Travel",
+            "subdomain": "Ground",
+            "website": "new.mta.info",
+            "train_tasks": 17,
+            "test_tasks": 5,
+            "test_actions": 32,
+            "avg_test_actions": 6.4
+        }
+    ]
+}

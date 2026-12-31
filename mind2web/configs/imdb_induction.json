@@ -1,0 +1,38 @@
+{
+    "website": [
+        "Entertainment",
+        "Movie",
+        "imdb"
+    ],
+    "model": "Qwen/Qwen3.5-9B",
+    "temperature": 0.0,
+    "prefix": null,
+    "suffix": "# Summary Workflows",
+    "instruction_path": "prompt/instruction_action.txt",
+    "one_shot_path": "prompt/one_shot_action.txt",
+    "max_new_tokens": 1024,
+    "training_tasks": 18,
+    "training_annotation_ids": [
+        "de1045f4-14ce-4de9-9aa8-601315b73b0e",
+        "f2f531ff-94d5-4320-8594-7ae5d3a52af5",
+        "4bce534f-3057-40ca-aecd-ffb07b3c9fcb",
+        "4ee87dc8-2fa1-4c98-828c-9c0c8dd8225f",
+        "4f208b8b-6d5c-4d3f-8df0-cab24d29edda",
+        "551ab381-5bfe-4491-9602-0b0c584d1346",
+        "55518089-52b9-4504-8e4f-885a9b2943a8",
+        "5a181549-c79c-499c-b7d7-90860f0e0068",
+        "78c52592-76e4-4c45-afd5-f94cf213314e",
+        "81fb481b-a234-4e25-b494-9ed26a03e977",
+        "9e3786bf-56a4-4b4a-a94e-a4c1620cd0b2",
+        "a6080a77-ec5d-44d6-a51e-0b4ca0d50879",
+        "db53ba89-9cff-441a-a703-053e89e32961",
+        "265cd715-0607-4ebe-8420-046b1a165239",
+        "60e1de47-efdb-47e8-935f-2ac38af1ead3",
+        "6c107328-3ff6-4cb3-af16-5f9ca447fd66",
+        "6f1fe14d-543a-43c6-964a-0c74f6d86091",
+        "f4555944-010b-48d2-a4cb-b7103c686bac"
+    ],
+    "prompt_tokens": 2623,
+    "induction_time_seconds": 68.28271693499983,
+    "workflow_file": "workflow/imdb.txt"
+}

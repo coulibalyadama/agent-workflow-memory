@@ -1,0 +1,10 @@
+domain,website,tasks,total_actions,covered_actions,excluded_actions,element_coverage_pct,fully_covered_tasks,task_success_ceiling_pct
+Entertainment,imdb,5,17,12,5,70.59,0,0.0
+Entertainment,foxsports,5,20,15,5,75.0,2,40.0
+Entertainment,ign,4,19,10,9,52.63,1,25.0
+Shopping,gamestop,5,32,24,8,75.0,0,0.0
+Shopping,kohls,8,53,32,21,60.38,1,12.5
+Shopping,underarmour,4,38,24,14,63.16,0,0.0
+Travel,flightaware,4,23,17,6,73.91,0,0.0
+Travel,qatarairways,4,25,16,9,64.0,0,0.0
+Travel,new.mta.info,5,32,25,7,78.12,1,20.0

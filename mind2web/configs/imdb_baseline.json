@@ -1,0 +1,17 @@
+{
+    "model": "Qwen/Qwen3.5-9B",
+    "benchmark": "test_task",
+    "website": "imdb",
+    "domain": "Entertainment",
+    "subdomain": "Movie",
+    "temperature": 0.0,
+    "top_k_elements": 5,
+    "previous_top_k_elements": 3,
+    "retrieve_top_k": 1,
+    "memory_path": "data/memory",
+    "workflow_path": "workflow/offline_experiments/pilot_imdb/imdb_baseline.txt",
+    "log_dir": "results",
+    "suffix": "baseline",
+    "mode": "memory",
+    "seed": 42
+}

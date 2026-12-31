@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "quantization": "4-bit NF4",
+  "benchmark": "test_domain",
+  "temperature": 0.0,
+  "top_k_elements": 5,
+  "previous_top_k_elements": 3,
+  "retrieve_top_k": 1,
+  "mode": "memory",
+  "seed": 42,
+  "seed_reset": "per_task",
+  "num_tasks": 471,
+  "num_actions": 3003,
+  "num_websites": 54,
+  "workflow_assignment_seed": 42,
+  "workflow_assignment_level": "website",
+  "workflow_sampling": "uniform_with_replacement",
+  "workflow_domain_constraint": "none",
+  "workflow_assignment_path": "data/metadata/cross_generalization/cross_domain_workflow_assignment.csv",
+  "prepared_data_dir": "data/prepared/cross_domain",
+  "workflow_dir": "workflow/offline_experiments/extended_cross_task",
+  "log_dir": "results/cross_domain",
+  "configurations": {
+    "baseline": {
+      "workflow_memory": false,
+      "retrieve_top_k": 1,
+      "suffix": "baseline"
+    },
+    "awm": {
+      "workflow_memory": true,
+      "retrieve_top_k": 1,
+      "suffix": "awm"
+    }
+  },
+  "dataset_scope": "stratified_subset",
+  "sampling_fraction": 0.5,
+  "sampling_seed": 42,
+  "sampling_level": "website",
+  "sampling_rounding": "ceil",
+  "sample_metadata_path": "data/metadata/cross_generalization/cross_domain_sample_metadata.csv"
+}
