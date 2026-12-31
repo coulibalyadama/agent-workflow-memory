@@ -6,10 +6,7 @@ import pickle
 import argparse
 from utils.data import add_scores, format_examples, filter_workflows
 
-import openai
-openai.api_key = os.environ["OPENAI_API_KEY"]
-from openai import OpenAI
-client = OpenAI()
+from utils.llm import generate_response
 
 # %% Data loading and processing
 def get_data_dict(paths: list[str]) -> dict:
@@ -57,13 +54,12 @@ def llm_generate(tags: tuple[str, str, str], examples: list[dict], args, verbose
     prompt += format_examples(examples, args.prefix, args.suffix)
     prompt = '\n\n'.join([args.INSTRUCTION, args.ONE_SHOT, prompt])
     if verbose: print("Prompt:\n", prompt, '\n\n')
-    response = client.chat.completions.create(
-            model=args.model_name,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=args.temperature,
-            max_tokens=1024,
+    response, _ = generate_response(
+        messages=[{"role": "user", "content": prompt}],
+        model=args.model_name,
+        temperature=args.temperature,
+        max_new_tokens=1024
     )
-    response = response.choices[0].message.content
     if verbose: print(response)
     return response
 
