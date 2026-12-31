@@ -1,0 +1,55 @@
+Based on the provided IMDb queries and actions, here are the extracted common workflows. Each workflow represents a reusable sub-routine found across multiple tasks, contains at least two steps, and avoids unnecessary overlap.
+
+## open_navigation_drawer
+Given that you need to access specific categories (Genres, Awards, Lists) from the main IMDb page, this workflow opens the navigation drawer.
+[button]  Open Navigation Drawer -> CLICK
+
+## browse_by_genre
+Given that you are on the IMDb homepage and need to filter content by a specific genre (Movies or TV Shows), this workflow navigates to the genre selection menu.
+[button]  Open Navigation Drawer -> CLICK
+[span]  Browse {content-type} by Genre -> CLICK
+[img/link]  {genre-name} -> CLICK
+
+## sort_by_rating
+Given that you are on a results page and need to sort items by user rating, this workflow applies the sorting filter.
+[link]  User Rating -> CLICK
+
+## search_for_entity
+Given that you need to find a specific movie, TV show, or person by name, this workflow performs a search and selects the correct result.
+[textbox]  Search IMDb -> CLICK
+[textbox]  Search IMDb -> TYPE: {search-query}
+[button/link]  {search-result-title} -> CLICK
+
+## add_to_watchlist
+Given that you have located a specific movie or TV show and wish to save it to your personal watchlist, this workflow adds the item.
+[div/button]  Add to Watchlist -> CLICK
+
+## add_to_custom_list
+Given that you have located a specific movie or person and wish to add them to a new or existing custom list with specific metadata, this workflow creates/updates the list.
+[button]  Add to list -> CLICK
+[menuitem]  Create new list -> CLICK
+[textarea]   -> TYPE: {list-name}
+[textarea]   -> TYPE: {list-description}
+[combobox]  Type of List * -> SELECT: {list-type}
+[button]  CREATE -> CLICK
+
+## filter_awards_by_year
+Given that you need to browse content related to a specific award ceremony in a specific year, this workflow navigates to the awards section and filters by year.
+[button]  Open Navigation Drawer -> CLICK
+[span]  {award-category} -> CLICK
+[link]  {year} -> CLICK
+
+## filter_content_by_criteria
+Given that you are on a results page and need to refine results using checkboxes (e.g., genre, source material) and sorting options, this workflow applies multiple filters.
+[checkbox]  {criteria-1} -> CLICK
+[checkbox]  {criteria-2} -> CLICK
+[strong]  {sort-criteria} -> CLICK
+[group]  {sort-sub-criteria} -> SELECT: {min-value}
+[group]  {sort-sub-criteria} -> SELECT: {max-value}
+[strong]  Refine -> CLICK
+[generic]  {view-mode} -> CLICK
+
+## play_trailer
+Given that you have located a specific movie and wish to watch its trailer, this workflow navigates to the trailer section.
+[div]  {movie-title} -> CLICK
+[generic]  Watch {Trailer/Teaser} -> CLICK

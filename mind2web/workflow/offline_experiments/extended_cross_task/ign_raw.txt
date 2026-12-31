@@ -1,0 +1,41 @@
+Based on the provided tasks for the IGN website, here are the extracted common workflows. Each workflow represents a reusable sub-routine found across multiple queries, with no overlaps or redundancies.
+
+## search_item
+Given that you are on the IGN homepage, this workflow searches for a specific item (movie, game, or product) by typing its name into the search bar and clicking the search button.
+[button]  Search -> CLICK
+[searchbox]  Search -> TYPE: {item-name}
+
+## navigate_to_category
+Given that you are on the IGN homepage, this workflow navigates to a specific content category (e.g., Movies, Games, Guides, News) by clicking the corresponding navigation tab or link.
+[tab]  {category-name} -> CLICK
+OR
+[link]  {category-name} -> CLICK
+
+## open_item_page
+Given that you have found a specific item in the search results or category list, this workflow opens the detailed page for that item by clicking on its title or image.
+[div]  {item-name} -> CLICK
+
+## filter_by_platform
+Given that you are on a category page (such as Game Reviews or Upcoming Games) and need to narrow down results by gaming platform, this workflow selects the specific platform from the platform filter dropdown.
+[combobox]  Platform -> SELECT: {platform-name}
+
+## filter_by_date
+Given that you are on a category page (such as Upcoming Movies or Games) and need to view content for a specific month, this workflow selects the corresponding month tab.
+[tab]  {month-name} -> CLICK
+
+## add_to_cart
+Given that you have located a specific product on the store page, this workflow adds the item to your shopping cart by clicking the "Add to cart" button.
+[button]  Add to cart -> CLICK
+
+## open_guide
+Given that you have located a specific game on the store page, this workflow opens the detailed guide for that game by clicking the "Open Guide" button.
+[button]  Open Guide -> CLICK
+
+## navigate_guide_section
+Given that you are inside a game guide and need to find specific information within it, this workflow navigates to the desired section of the guide (e.g., Table of Contents, Collectibles) and selects the specific topic.
+[button]  Table of Contents -> CLICK
+[link]  {section-name} -> CLICK
+
+## sort_reviews
+Given that you are on the Reviews page for a specific game, this workflow sorts the user reviews by score using the sort filter.
+[combobox]  Sort -> SELECT: Sort by Score

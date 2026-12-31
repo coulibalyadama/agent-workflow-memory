@@ -1,0 +1,34 @@
+Based on the analysis of the 11 queries provided for the Fox Sports website, here are the extracted common workflows. These workflows represent reusable sub-routines for navigating the site's hierarchy (Main Menu -> Sport/League -> Specific Content).
+
+## navigate_to_sport_section
+Given that you are on the Fox Sports homepage, this workflow navigates to a specific major sport category (e.g., NFL, NBA, Soccer).
+[span]  {sport-name} -> CLICK
+OR
+[link]  {sport-name} -> CLICK
+
+## navigate_to_sub_category
+Given that you are on a specific sport's main page (e.g., NFL, NBA, Soccer), this workflow drills down into a specific sub-category or league within that sport.
+[button]  Open More Dropdown -> CLICK
+OR
+[link]  {sub-category-name} -> CLICK
+OR
+[heading]  {sub-category-name} -> CLICK
+
+## filter_by_date
+Given that you are on a specific sport or league page, this workflow filters the content to show only events or stats from a specific date.
+[button]  {date-filter-option} -> CLICK
+OR
+[a]  {date-filter-option} -> CLICK
+
+## search_and_select_entity
+Given that you are on the Fox Sports homepage, this workflow searches for a specific team, player, or entity and selects it from the search results.
+[button]  Search -> CLICK
+[searchbox]  Leagues, teams, players, shows, personalities... -> CLICK
+[searchbox]  Leagues, teams, players, shows, personalities... -> TYPE: {search-query}
+[div]  {search-result-entity} -> CLICK
+
+## access_content_heading
+Given that you have located a specific entity (team, player, league) page, this workflow accesses a specific section of content (e.g., Schedule, Stats, Bio, Roster, Games) within that entity's page.
+[heading]  {content-section-name} -> CLICK
+OR
+[link]  {content-section-name} -> CLICK

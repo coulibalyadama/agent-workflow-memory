@@ -1,0 +1,81 @@
+Based on the provided tasks for the **FlightAware** website, here are the extracted common workflows. These represent reusable sub-routines found across multiple queries, ensuring no overlap and adhering to the requirement of at least two steps per workflow.
+
+## search_flight_route
+Given that you are on the FlightAware search page, this workflow enters the origin and destination locations and submits the search to find flight routes.
+[textbox]  Origin -> TYPE: {your-origin-location}
+[div]  {origin-popup-option} -> CLICK
+[textbox]  Destination  -> TYPE: {your-destination-location}
+[strong]  {destination-popup-option} -> CLICK
+[img]  Submit Search -> CLICK
+
+## filter_flight_status
+Given that you are on the FlightAware search results page, this workflow filters the displayed flights by their current status (e.g., showing only arrived or scheduled flights).
+[group]   Status -> CLICK
+[checkbox]  {status-option} -> CLICK
+
+## search_airport_info
+Given that you are on the FlightAware search page, this workflow searches for specific airport information using a search method selector and submits the query.
+[combobox]  Search Method -> SELECT: Airport
+[textbox]  Airport City (e.g. New York) -> TYPE: {airport-name}
+[strong]  {airport-popup-option} -> CLICK
+[img]  Submit Search -> CLICK
+
+## view_airport_stats
+Given that you are on the FlightAware airport details page, this workflow navigates to the statistics section for the currently selected airport.
+[link]  View {airport-code} Airport Stats -> CLICK
+
+## search_by_flight_number
+Given that you are on the FlightAware search page, this workflow searches for a specific flight using its confirmation number and submits the query.
+[input]   -> TYPE: {flight-number}
+[img]  Submit Search -> CLICK
+
+## navigate_to_community
+Given that you are on the FlightAware homepage, this workflow navigates to the Community section to view photos or discussions.
+[span]  Community -> CLICK
+
+## filter_community_by_rank
+Given that you are on the FlightAware Community page, this workflow filters the community content to show the highest-ranked items.
+[link]  Highest Ranked -> CLICK
+
+## filter_community_by_airline
+Given that you are on the FlightAware Community page, this workflow filters the community content by selecting a specific airline.
+[select]  All Airlines -> SELECT: {airline-name} "{airline-code}" ({count})
+
+## navigate_to_product_subscriptions
+Given that you are on the FlightAware homepage, this workflow navigates to the product subscription comparison page.
+[span]  Products -> CLICK
+[span]  Premium Subscriptions -> CLICK
+[button]  Compare Subscriptions -> CLICK
+
+## navigate_to_careers
+Given that you are on the FlightAware homepage, this workflow navigates to the career opportunities page and filters by a specific team.
+[link]  Company -> CLICK
+[link]  Career Opportunities -> CLICK
+[select]  All teams -> SELECT: {team-name}
+
+
+# State-Aware Workflow Utilization
+
+Treat the workflows above as flexible guidelines,
+not mandatory action sequences.
+
+When predicting the next action:
+
+1. Determine whether a workflow is applicable to
+   the current task and environment observation.
+
+2. Consider previous actions and the current state
+   before selecting a workflow step.
+
+3. Skip workflow steps that are already completed,
+   unnecessary, or inappropriate for the current state.
+
+4. If the current observation offers a more direct
+   action toward the user's objective, prioritize it
+   over the prescribed workflow sequence.
+
+5. Adapt or disregard workflow guidance when it
+   conflicts with the current observation or task.
+
+Continue to follow the original action space and
+required output format.
