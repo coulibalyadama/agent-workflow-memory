@@ -1,3 +1,4 @@
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -8,3 +9,31 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local credentials
+.env
+.env.local
+
+# Mind2Web datasets
+/mind2web/data/train/
+/mind2web/data/test_task/
+/mind2web/data/test_website/
+/mind2web/data/test_domain/
+/mind2web/data/prepared/
+/mind2web/data/data/
+/mind2web/data/test.zip
+/mind2web/data/scores_all_data.pkl
+
+# Model weights and caches
+/mind2web/models/
+/mind2web/.cache/
+/mind2web/model_cache/
+*.safetensors
+
+# Raw evaluation logs
+/mind2web/results/Qwen/
+/mind2web/results/**/Qwen/
+*.bak
