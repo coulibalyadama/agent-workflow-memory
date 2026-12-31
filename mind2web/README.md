@@ -66,7 +66,7 @@ mind2web/
 | `data/memory/` | Concrete demonstration memory |
 | `data/metadata/` | Dataset selection manifests and workflow assignments |
 | `prompt/` | Workflow induction instructions and demonstrations |
-| `results/` | Original aggregate experimental results |
+| `results/` | Original aggregate experimental results and independent IMDb reproducibility validation results |
 | `utils/` | Data processing, model initialization and language model utilities |
 | `workflow/` | Induced workflows and flexible workflow variants |
 | `memory.py` | Core agent evaluation and metric computation |
@@ -109,7 +109,9 @@ A CUDA-compatible PyTorch installation and an appropriate NVIDIA GPU are require
 
 Dataset preparation and candidate reranking can be performed on CPU.
 
-The dependency file records the package versions collected during the project. Compatibility in a fresh environment remains subject to end-to-end validation.
+The dependency file records the package versions collected during the project. Installation and end-to-end IMDb pilot inference were successfully validated in a fresh Google Colab environment using Python 3.13 and an NVIDIA Tesla T4 GPU.
+
+The original `workflow/retrieve.py` module is retained for reference. It uses legacy LangChain imports that are incompatible with the validated environment. This module is not required by the adapted offline evaluation pipeline.
 
 ## 5. Dataset preparation
 
@@ -326,6 +328,8 @@ All metrics are reported as percentages.
 | Cross-website | 23.38% | 23.53% | +0.15 pp |
 | Cross-domain | 25.81% | 25.31% | -0.50 pp |
 
+Percentage-point differences are calculated using unrounded metric values.
+
 The results indicate that offline workflow memory provides its clearest benefit when the induced workflows originate from the same websites as the evaluation tasks.
 
 The improvement becomes negligible in the cross-website setting and slightly negative in the cross-domain setting.
@@ -418,6 +422,37 @@ The standalone scripts target the main inference experiments using the provided 
 The Mind2Web dataset download currently uses the official dataset repository without pinning a specific dataset revision.
 
 Exact numerical reproducibility across different hardware and software environments is not guaranteed.
+
+### Independent end-to-end reproducibility validation
+
+The IMDb pilot experiment was independently reproduced in a fresh Google Colab environment using the GitHub repository at commit `8ae4f00`, without accessing the original experimental Google Drive environment.
+
+The validation included:
+
+- Cloning the repository.
+- Installing the recorded dependencies.
+- Validating the required module imports and command-line interfaces.
+- Automatically downloading and preparing the evaluation dataset.
+- Downloading and initializing the pinned Qwen3.5-9B model.
+- Executing both baseline and AWM offline configurations.
+- Comparing the reproduced aggregate metrics against the original experimental results.
+
+Both configurations independently evaluated five tasks and 17 actions, without reusing previously generated inference results.
+
+| Metric | Original baseline | Reproduced baseline | Original AWM | Reproduced AWM |
+|---|---:|---:|---:|---:|
+| Element Accuracy | 35.294118 | 35.294118 | 47.058824 | 47.058824 |
+| Action F1 | 55.882353 | 55.882353 | 52.941176 | 52.941176 |
+| Step Success Rate | 29.411765 | 29.411765 | 41.176471 | 41.176471 |
+| Task Success Rate | 0.000000 | 0.000000 | 0.000000 | 0.000000 |
+
+All eight aggregate metric values were reproduced exactly to the reported numerical precision.
+
+The reproduced aggregate results are available under:
+
+`results/pilot_imdb/reproducibility_validation/`
+
+The independent validation was limited to the IMDb pilot experiment. The larger cross-task, cross-website and cross-domain experiments were not independently rerun. Matching aggregate metrics does not necessarily establish identical individual action predictions or guarantee reproducibility across different hardware and software environments.
 
 ## 13. Limitations and differences from the original paper
 
