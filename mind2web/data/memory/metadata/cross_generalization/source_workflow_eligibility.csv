@@ -1,0 +1,10 @@
+domain,subdomain,website,official_train_tasks,workflow_file
+Entertainment,Sports,foxsports,11,foxsports.txt
+Entertainment,Game,ign,14,ign.txt
+Entertainment,Movie,imdb,18,imdb.txt
+Shopping,Speciality,gamestop,19,gamestop.txt
+Shopping,Department,kohls,15,kohls.txt
+Shopping,Fashion,underarmour,12,underarmour.txt
+Travel,Other,flightaware,12,flightaware.txt
+Travel,Ground,new.mta.info,17,new.mta.info.txt
+Travel,Airlines,qatarairways,13,qatarairways.txt

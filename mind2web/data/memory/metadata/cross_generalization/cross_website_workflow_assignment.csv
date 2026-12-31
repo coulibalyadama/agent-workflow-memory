@@ -1,0 +1,11 @@
+target_domain,target_subdomain,target_website,source_domain,source_website,workflow_file,num_tasks,num_actions,assignment_seed
+Entertainment,Sports,nba,Entertainment,imdb,imdb.txt,17,89,42
+Entertainment,Event,stubhub,Entertainment,foxsports,foxsports.txt,16,116,42
+Entertainment,Music,tiktok.music,Entertainment,foxsports,foxsports.txt,21,118,42
+Shopping,Digital,bestbuy,Shopping,underarmour,underarmour.txt,17,158,42
+Shopping,Auto,cars,Shopping,kohls,kohls.txt,13,100,42
+Shopping,Department,macys,Shopping,gamestop,gamestop.txt,16,146,42
+Shopping,General,shopping.google,Shopping,gamestop,gamestop.txt,17,96,42
+Travel,Other,recreation.gov,Travel,flightaware,flightaware.txt,20,134,42
+Travel,General,trip,Travel,qatarairways,qatarairways.txt,17,191,42
+Travel,Restaurant,tripadvisor,Travel,flightaware,flightaware.txt,23,225,42
