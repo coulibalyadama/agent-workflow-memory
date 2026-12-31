@@ -1,0 +1,65 @@
+split,domain,subdomain,website,retrieval_strategy,eligible_exemplars
+test_website,Travel,General,trip,Same website,4
+test_website,Travel,Other,recreation.gov,Same domain and subdomain,105
+test_website,Shopping,General,shopping.google,Same domain and subdomain,53
+test_website,Travel,Restaurant,tripadvisor,Same domain and subdomain,63
+test_website,Shopping,Auto,cars,Same website,6
+test_website,Entertainment,Music,tiktok.music,Same domain and subdomain,46
+test_website,Entertainment,Event,stubhub,Same domain and subdomain,58
+test_website,Entertainment,Sports,nba,Same website,1
+test_website,Shopping,Department,macys,Same domain and subdomain,15
+test_website,Shopping,Digital,bestbuy,Same domain and subdomain,28
+test_domain,Info,Social media,reddit,All training exemplars,1009
+test_domain,Service,Home service,thumbtack,All training exemplars,1009
+test_domain,Info,Social media,stocktwits,All training exemplars,1009
+test_domain,Info,Social media,linkedin,All training exemplars,1009
+test_domain,Service,Pet,akc.org,All training exemplars,1009
+test_domain,Info,Housing,apartments,All training exemplars,1009
+test_domain,Service,Shipping,fedex,All training exemplars,1009
+test_domain,Info,Weather,weather,Same website,0
+test_domain,Info,Job,careers.walmart,Same domain and subdomain,0
+test_domain,Service,Moving,uhaul,All training exemplars,1009
+test_domain,Info,Housing,student,Same website,0
+test_domain,Info,Housing,redfin,All training exemplars,1009
+test_domain,Info,Job,glassdoor,Same domain and subdomain,0
+test_domain,Info,Job,indeed,Same domain and subdomain,0
+test_domain,Service,Government,ohio.gov,All training exemplars,1009
+test_domain,Info,Weather,accuweather,All training exemplars,1009
+test_domain,Service,Health,health.usnews,Same domain and subdomain,0
+test_domain,Service,Health,healthgrades,Same domain and subdomain,0
+test_domain,Info,Social media,twitter,Same website,0
+test_domain,Info,Education,udemy,Same domain and subdomain,0
+test_domain,Service,Home service,bbb.org,All training exemplars,1009
+test_domain,Info,Weather,theweathernetwork,All training exemplars,1009
+test_domain,Service,Moving,pensketruckrental,All training exemplars,1009
+test_domain,Service,Health,zocdoc,Same domain and subdomain,0
+test_domain,Info,Education,usnews.education,Same domain and subdomain,0
+test_domain,Service,Shipping,usps,All training exemplars,1009
+test_domain,Info,Education,umich.edu,Same domain and subdomain,0
+test_domain,Info,Cooking,allrecipes,All training exemplars,1009
+test_domain,Info,Cooking,cookpad,All training exemplars,1009
+test_domain,Service,Pet,petfinder,All training exemplars,1009
+test_domain,Service,Pet,adoptapet,All training exemplars,1009
+test_domain,Info,Cooking,epicurious,All training exemplars,1009
+test_domain,Info,Finance,coinmarketcap,Same domain and subdomain,0
+test_domain,Info,Finance,finance.google,Same domain and subdomain,0
+test_domain,Info,Job,ohiomeansjobs.ohio.gov,Same domain and subdomain,0
+test_domain,Info,Education,osu.edu,Same domain and subdomain,0
+test_domain,Service,Health,webmd,Same domain and subdomain,0
+test_domain,Service,Shipping,ups,Same website,0
+test_domain,Service,Health,healthline,Same domain and subdomain,0
+test_domain,Service,Health,babycenter,Same domain and subdomain,0
+test_domain,Info,Education,coursera.org,Same domain and subdomain,0
+test_domain,Service,Government,dmv.virginia.gov,All training exemplars,1009
+test_domain,Service,Health,drugs,Same domain and subdomain,0
+test_domain,Service,Moving,extraspace,All training exemplars,1009
+test_domain,Info,Housing,landwatch,All training exemplars,1009
+test_domain,Info,Housing,movoto,All training exemplars,1009
+test_domain,Service,Government,ca.gov,All training exemplars,1009
+test_domain,Service,Home service,craigslist.org,All training exemplars,1009
+test_domain,Info,Finance,finance.yahoo,Same domain and subdomain,0
+test_domain,Service,Government,gov.uk,All training exemplars,1009
+test_domain,Service,Government,justice.gov,All training exemplars,1009
+test_domain,Info,Social media,pinterest,All training exemplars,1009
+test_domain,Service,Health,mayoclinic.org,Same domain and subdomain,0
+test_domain,Info,Job,hiring.amazon,Same domain and subdomain,0
