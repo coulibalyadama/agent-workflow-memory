@@ -57,6 +57,7 @@ mind2web/
 ├── prepare_data.py
 ├── run_offline.py
 ├── requirements.txt
+├── AWM_Offline.ipynb
 └── README.md
 ```
 
@@ -73,6 +74,7 @@ mind2web/
 | `offline_induction.py` | Offline workflow induction implementation |
 | `prepare_data.py` | Dataset downloading and evaluation data preparation |
 | `run_offline.py` | Standalone offline inference and evaluation runner |
+| `AWM_Offline.ipynb` | Complete experimental methodology, development procedures and additional experimental investigations |
 
 ## 4. Environment and installation
 
@@ -412,6 +414,7 @@ The repository provides:
 - Induced workflow memories.
 - Original aggregate experimental results.
 - Standalone dataset preparation and inference scripts.
+- Experimental notebook documenting the complete experimental methodology.
 
 The original experiments were developed and executed progressively in Google Colab.
 
@@ -453,6 +456,24 @@ The reproduced aggregate results are available under:
 `results/pilot_imdb/reproducibility_validation/`
 
 The independent validation was limited to the IMDb pilot experiment. The larger cross-task, cross-website and cross-domain experiments were not independently rerun. Matching aggregate metrics does not necessarily establish identical individual action predictions or guarantee reproducibility across different hardware and software environments.
+
+### Experimental notebook
+
+The [AWM_Offline.ipynb](AWM_Offline.ipynb) notebook documents the complete experimental development of the adapted offline implementation, including:
+
+- Dataset exploration and preparation.
+- Local language model initialization.
+- Offline workflow induction.
+- Cross-task, cross-website and cross-domain evaluations.
+- Workflow rigidity analysis.
+- Flexible workflow augmentation.
+- Workflow-guided candidate reranking.
+
+The notebook preserves the original experimental methodology and historical development procedures. Cell outputs have been removed from the public version.
+
+Some cells retain historical Google Drive paths and environment-specific operations. Consequently, the notebook is intended primarily as methodological documentation rather than a standalone notebook executable sequentially in a fresh environment.
+
+For reproducible execution of the main inference experiments using the provided workflows, the standalone scripts and commands described in Section 8 are recommended.
 
 ## 13. Limitations and differences from the original paper
 
