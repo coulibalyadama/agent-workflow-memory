@@ -10,11 +10,11 @@ import sys
 import openai
 
 from workflow_agent import llm
-from workflow_agent.agent import run_task
 from workflow_agent.benchmark import SITES, load_tasks, setup
 from workflow_agent.judge import judge
 from workflow_agent.memory import add_example, build_memory
 from workflow_agent.results import RESULTS, load_runs, report
+from workflow_agent.runner import run_with_limit
 
 
 def main():
@@ -62,10 +62,16 @@ def main():
         if task["task_id"] in finished:
             continue
         try:
-            run, last_page = run_task(task, memory, args.max_steps)
+            run, last_page = run_with_limit(args.website, task, memory, args.max_steps)
             run["judged"] = None
-            if args.memory != "none":
-                run["judged"] = run["reward"] > 0 if args.judge == "gt" else judge(run, last_page)
+            if run.get("timed_out"):
+                print(f"task {task['task_id']} took too long: stopped", flush=True)
+                run["judged"] = False if args.memory != "none" else None
+            elif args.memory != "none":
+                if args.judge == "gt":
+                    run["judged"] = run["reward"] > 0
+                else:
+                    run["judged"], run["judge_said"] = judge(run, last_page)
         except openai.OpenAIError:
             raise  # model problem: stop instead of recording false failures
         except Exception as e:

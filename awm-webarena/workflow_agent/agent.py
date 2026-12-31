@@ -14,6 +14,12 @@ def action_set():
     return HighLevelActionSet(["chat", "infeas", "bid", "nav"], multiaction=True, demo_mode="off")
 
 
+def to_browser_code(action):
+    # BrowserGym gives a click 0.5 s, including the loading of the next page. On slower pages
+    # it reports an error although the click worked, which misleads the model.
+    return action_set().to_python_code(action).replace("timeout=500", "timeout=5000")
+
+
 def page_text(obs):
     from browsergym.utils.obs import flatten_axtree_to_str
 
@@ -46,7 +52,7 @@ def choose_action(goal, page, steps, memory):
     if memory:
         system += prompts.MEMORY.format(memory=memory)
     history = "\n".join(
-        f"{i}. {s['reason'][:400]}\n{s['action']}" + (f"\nERROR: {s['error'][:300]}" if s["error"] else "")
+        f"{i}. On {s['url']}\n{s['reason'][:400]}\n{s['action']}" + (f"\nERROR: {s['error'][:300]}" if s["error"] else "")
         for i, s in enumerate(steps, 1)
     )
 
@@ -68,7 +74,22 @@ def choose_action(goal, page, steps, memory):
     return None
 
 
-def run_task(task, memory, max_steps):
+def wait_for_lists(env):
+    """Read a page only once its lists are loaded: Shopping and CMS fetch them after the page itself."""
+    browser = env.unwrapped
+    wait_dom = browser._wait_dom_loaded
+
+    def wait():
+        wait_dom()
+        try:
+            browser.page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass  # a page that never stops loading: read it as it is
+
+    browser._wait_dom_loaded = wait
+
+
+def run_task(task, memory, max_steps, on_action=lambda step: None):
     import gymnasium as gym
     import browsergym.webarena  # noqa: F401  (registers the tasks)
 
@@ -77,8 +98,10 @@ def run_task(task, memory, max_steps):
         disable_env_checker=True,
         viewport={"width": 1500, "height": 1280},
         slow_mo=0,  # BrowserGym's default waits 1 s after every browser operation
-        action_mapping=action_set().to_python_code,
+        action_mapping=to_browser_code,
     )
+    if task["sites"] != ["reddit"]:  # Reddit pages arrive complete
+        wait_for_lists(env)
     steps, reward, start = [], 0.0, time.time()
     try:
         obs, _ = env.reset()
@@ -86,8 +109,10 @@ def run_task(task, memory, max_steps):
             choice = choose_action(task["intent"], page_text(obs), steps, memory)
             if choice is None:
                 break
+            steps.append({"url": obs["url"], "reason": choice[0], "action": choice[1], "error": ""})
+            on_action(steps[-1])
             obs, reward, done, _, _ = env.step(choice[1])
-            steps.append({"reason": choice[0], "action": choice[1], "error": obs["last_action_error"]})
+            steps[-1]["error"] = obs["last_action_error"]
             if done:
                 break
         return {

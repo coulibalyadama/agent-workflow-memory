@@ -11,6 +11,8 @@ submit an action it will be sent to the browser and you will receive a new page.
 # Rules
 - The page is an accessibility tree. The text in [brackets] is an element's id: click('42') for [42].
 - Use only ids that are on the current page.
+- The page already contains what is below the screen: scrolling shows nothing new.
+- Do not repeat an action that did not help; try another way, such as another link or goto with a URL.
 - You may give several actions, one per line, only if they all use the current page (like filling a form).
 - Stay on this website.
 - When the task is finished, or to answer a question, call send_msg_to_user with a short, exact answer.
@@ -64,8 +66,13 @@ User intent: {goal}
 Action history:
 {actions}
 
+Agent's last thought:
+{thought}
+
 Final state of the webpage:
-{page}"""
+{page}
+
+Agent's response to the user: {response}"""
 
 INDUCE = """\
 Given a list of web navigation tasks, your task is to extract the common workflows to solve these tasks.

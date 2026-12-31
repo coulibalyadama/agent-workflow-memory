@@ -1,0 +1,127 @@
+Based on the provided tasks, here are the extracted common workflows:
+
+**Workflow 1: Navigate to a specific forum/subreddit**
+<reason>
+To perform actions within a specific forum or subreddit (e.g., posting, viewing top posts, finding user submissions), the first step is to navigate to the list of all forums. This is typically done by clicking the "Forums" link in the navigation bar.
+</reason>
+<action>
+click('42')
+</action>
+
+<reason>
+After reaching the forums list, the next step is to locate the specific target forum (e.g., "books", "pittsburgh", "earthporn"). This is done by clicking the link corresponding to the target forum name.
+</reason>
+<action>
+click('544')
+</action>
+
+**Workflow 2: Create a new post (submission) in a forum**
+<reason>
+To create a new post in a specific forum, the user must first access the submission interface. This is achieved by clicking the "Submit" button (or similar link like "Create submission") located in the navigation bar of the forum page.
+</reason>
+<action>
+click('65')
+</action>
+
+<reason>
+Once on the submission form, the user needs to fill in the required fields. The "Title" field is usually mandatory and should contain the main topic or question of the post.
+</reason>
+<action>
+fill('138', 'Post Title')
+</action>
+
+<reason>
+After filling the title, the user must provide the content of the post in the "Body" field. This field accepts the detailed text, question, or prompt provided by the user.
+</reason>
+<action>
+fill('143', 'Post Body Content')
+</action>
+
+<reason>
+Once the title and body are filled, the final step to create the post is to submit the form by clicking the "Create submission" button (or equivalent button like "Create forum" if creating a new forum, though here it refers to a post).
+</reason>
+<action>
+click('403')
+</action>
+
+**Workflow 3: Search for a specific item (forum, user, or post)**
+<reason>
+When the target item (forum, user, or specific post) is not immediately visible or needs to be located by name, the search functionality is used. The user fills the search input box with the relevant keywords (e.g., forum name, username).
+</reason>
+<action>
+fill('50', 'Search Query')
+</action>
+
+<reason>
+After entering the search query, the search must be executed. This is typically done by pressing the Enter key or clicking a search button associated with the input field.
+</reason>
+<action>
+press('50', 'Enter')
+</action>
+
+**Workflow 4: Interact with a specific post (Upvote/Downvote/Reply)**
+<reason>
+To interact with a specific post (e.g., upvoting, downvoting, or replying), the user must first navigate to the post's thread page. This is done by clicking the link of the specific post title.
+</reason>
+<action>
+click('152')
+</action>
+
+<reason>
+Once on the post thread, the user performs the specific interaction action. For upvoting, the "Upvote" button is clicked. For downvoting, the downvote button is clicked. For replying, the comment input field is filled and the submit button is clicked.
+</reason>
+<action>
+click('168')
+</action>
+
+**Workflow 5: Edit an existing post**
+<reason>
+To modify the content of an existing post, the user must first locate the post (often via search) and then access the editing interface. This is done by clicking the "Edit" link associated with the post.
+</reason>
+<action>
+click('241')
+</action>
+
+<reason>
+On the edit page, the user updates the content of the post. The "Body" field is filled with the new or modified text, including any additional lines or edits required.
+</reason>
+<action>
+fill('126', 'Updated Post Body')
+</action>
+
+<reason>
+After updating the body text, the changes must be saved by clicking the "Edit submission" button (or similar save button) to apply the modifications.
+</reason>
+<action>
+click('267')
+</action>
+
+**Workflow 6: Sort posts by a specific criteria (e.g., Top, New)**
+<reason>
+To find specific posts based on their popularity or recency, the user needs to change the sorting order of the posts on the forum page. This is initiated by clicking the current sort button (e.g., "Sort by: Hot").
+</reason>
+<action>
+click('128')
+</action>
+
+<reason>
+After opening the sort menu, the user selects the desired sorting option (e.g., "New" for newest posts, "Top" for most upvoted posts) from the dropdown list.
+</reason>
+<action>
+click('137')
+</action>
+
+**Workflow 7: Filter posts by time range (e.g., All time)**
+<reason>
+To find the most popular posts ever or posts from a specific time range, the user needs to adjust the time filter. This is done by clicking the current time filter button (e.g., "From: Past 24 hours").
+</reason>
+<action>
+click('156')
+</action>
+
+<reason>
+After opening the time filter menu, the user selects the appropriate time range option (e.g., "All time") to display the relevant posts.
+</reason>
+<action>
+click('171')
+</action>

@@ -13,35 +13,111 @@ For each task, in order:
 |---|---|
 | `run.py` | the command to launch: options and main loop (solve, judge, learn) |
 | `workflow_agent/agent.py` | the agent: chooses actions and solves one task in the browser |
+| `workflow_agent/runner.py` | runs each task in its own process; a task that freezes is stopped after 15 minutes (`TASK_SECONDS`) and scored 0 |
 | `workflow_agent/judge.py` | the judge: decides whether a run succeeded |
 | `workflow_agent/memory.py` | the memory: turns successful runs into workflows |
 | `workflow_agent/benchmark.py` | the benchmark: site addresses, official scorer, task list |
 | `workflow_agent/results.py` | the results: summary table, AWM against the baseline |
 | `workflow_agent/llm.py` | calls to the model server |
 | `workflow_agent/prompts.py` | all prompts |
-| `slurm/` | scripts for a Slurm cluster, and the Reddit site without Docker |
-| `reddit.sh` | starts a clean copy of the Reddit site (Docker) |
+| `slurm/` | one job file per site for a Slurm cluster |
 | `tests/` | end-to-end tests with a fake site and a fake model |
 
-## Setup
+## Results
 
-Use Python 3.10 to 3.12 (3.13 failed to install one dependency).
+Success rate of Qwen3.5-9B (8-bit) on the 475 single-website tasks of three WebArena sites, one run each:
+
+| Site | Tasks | Without AWM | With AWM | Gain (points) | Won / lost | p |
+|---|---|---|---|---|---|---|
+| Reddit | 106 | 37.7% | **53.8%** | +16.0 | 23 / 6 | 0.002 |
+| CMS | 182 | 32.4% | **40.1%** | +7.7 | 29 / 15 | 0.049 |
+| Shopping | 187 | 37.4% | **41.7%** | +4.3 | 19 / 11 | 0.20 |
+| **All** | **475** | **35.6%** | **43.8%** | **+8.2** | **71 / 32** | **0.0002** |
+
+- AWM helps clearly on Reddit and overall. The gain is fragile on CMS and not significant on Shopping.
+- The number of steps does not go down: about 6 per task in both cases.
+- The judge agrees with the real score for 67% of the tasks, so AWM also learns from some failed runs.
+- The p-values are a little optimistic, because many tasks look alike.
+- Ten CMS tasks (four without AWM, six with it) were run once more after a browser crash or freeze. The six with
+  AWM used the final memory. Task 111 froze again without AWM and counts as a failure.
+
+## Run on a Slurm cluster
+
+There is one file per site: `slurm/reddit.sbatch`, `slurm/cms.sbatch` and `slurm/shopping.sbatch`. Each job runs
+everything on one V100 node: the site (with Apptainer: no Docker, no administrator rights), Qwen (llama.cpp) and
+the agent. The partition, modules and folders are at the top of each file.
+
+Submit from the project folder. Try 5 tasks first:
 
 ```bash
-pip install -r requirements.txt
+sbatch slurm/reddit.sbatch --memory none --limit 5 --name test-reddit
+```
+
+Then the baseline and AWM:
+
+```bash
+sbatch slurm/reddit.sbatch --memory none
 ```
 
 ```bash
-playwright install chromium
+sbatch slurm/reddit.sbatch --memory lm
 ```
 
-**Model server, 24 GB GPU (vLLM):**
+Do the same with `cms.sbatch` and `shopping.sbatch`. You can submit everything at once: jobs of one site run one
+after the other, and different sites run at the same time.
+
+Follow a job (the number is the one that `sbatch` prints):
+
+```bash
+tail -F awm-reddit_NUMBER.out
+```
+
+Compare, when the jobs are finished:
+
+```bash
+module load python/3.11.13 && source ~/envs/awm/bin/activate && python3 run.py --report
+```
+
+**Good to know**
+
+- The first job installs what is missing in your home folder: Python packages, browser, llama.cpp, Qwen (9.5 GB)
+  and its site (Reddit 4.6 GB, CMS 1.2 GB, Shopping 5.4 GB).
+- A full run took between 2 and 5 hours per site.
+- **If a job stops, submit the same command again.** Finished tasks are kept, but the site is clean again, without
+  the changes made by the earlier tasks.
+- A task that crashes is not recorded, so it runs again with the same command. A task that freezes is recorded with
+  score 0 and `"timed_out": true`: remove its line from `tasks.jsonl` to run it again. Do it for both runs.
+- Do not change the code while a job is running: every task reads the files again.
+- `shopping_admin` is WebArena's name for CMS. Its results are in `results/cms-none` and `results/cms-lm`.
+
+## Results files
+
+Each run has its folder, `results/<run>/`:
+
+| File | Content |
+|---|---|
+| `tasks.jsonl` | one line per task: score, judge's verdict and explanation, and every step |
+| `memory.txt` | the workflows learned so far (AWM only) |
+| `config.json` | the settings; a run with other settings needs another `--name` |
+
+`--report` also saves `results/comparison.json`: gain, tasks won and lost, p-value (below 0.05: unlikely to be
+luck), steps, and how the gain evolves as tasks go by. Only tasks finished by both runs are compared.
+
+## Run without a cluster (Reddit)
+
+You need Python 3.10 to 3.12, Docker and a GPU.
+
+```bash
+pip install -r requirements.txt && playwright install chromium
+```
+
+Start Qwen, with vLLM (24 GB GPU):
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B --port 8000 --max-model-len 32768 --language-model-only
 ```
 
-**Model server, 8 to 12 GB GPU (llama.cpp, 4-bit):**
+or with llama.cpp (8 to 12 GB GPU, 4-bit):
 
 ```bash
 llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M -c 32768 -np 1 -ngl 99 --port 8000
@@ -49,71 +125,24 @@ llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M -c 32768 -np 1 -ngl 99 --port 80
 
 Any other OpenAI-compatible server works too: set `LLM_BASE_URL` and `LLM_MODEL`.
 
-## Run the experiment
-
-The tasks change the website, so **run `./reddit.sh` before each of the two runs**.
+Start a clean site. The tasks change it, so **do this before each of the two runs**, and wait until
+http://localhost:9999 answers:
 
 ```bash
-export WA_REDDIT=http://localhost:9999
+docker rm -f awm-reddit; docker run --name awm-reddit -p 127.0.0.1:9999:80 -d am1n3e/webarena-verified-reddit:0.1.0
 ```
 
-Baseline, without memory:
+Run the baseline, then AWM after restarting the site:
 
 ```bash
-./reddit.sh && python run.py --memory none
-```
-
-AWM:
-
-```bash
-./reddit.sh && python run.py --memory lm
-```
-
-Compare:
-
-```bash
-python run.py --report
-```
-
-This prints the averages and the gain of AWM over the baseline, and saves the comparison in
-`results/comparison.json`: gain, tasks won and lost, p-value (below 0.05: unlikely to be luck), steps,
-and how the gain evolves as tasks go by. Only tasks finished by both runs are compared.
-
-If a run stops, start the same `python run.py` command again, **without** `./reddit.sh`: it continues
-where it stopped. Try `--limit 5` first. Results are in `results/<run>/`: `tasks.jsonl` has every step,
-`memory.txt` has the learned workflows.
-
-## On a Slurm cluster (P100)
-
-One job runs everything on one P100 node: the Reddit site (with Apptainer: no Docker, no administrator
-rights), Qwen (8-bit, with llama.cpp: the P100 is too old for vLLM) and the agent. Modules and folders are
-in `slurm/config.sh`. Submit from the project folder.
-
-Install, **once** (needs about 17 GB in your home folder):
-
-```bash
-sbatch slurm/setup.sbatch
-```
-
-Try 5 tasks:
-
-```bash
-sbatch slurm/awm.sbatch --memory none --limit 5 --name trial
-```
-
-Then the baseline and AWM. You can submit both at once; they run one after the other:
-
-```bash
-sbatch slurm/awm.sbatch --memory none
+WA_REDDIT=http://localhost:9999 python run.py --memory none
 ```
 
 ```bash
-sbatch slurm/awm.sbatch --memory lm
+WA_REDDIT=http://localhost:9999 python run.py --memory lm
 ```
 
-Each job starts with a clean site and deletes it at the end. If a job reaches its time limit, submit the
-same command again: finished tasks are kept, but the site is clean again, without the changes made by the
-earlier tasks.
+If a run stops, start the same `python run.py` command again, without restarting the site.
 
 ## Options
 
@@ -123,23 +152,26 @@ earlier tasks.
 | `--judge gt` | learn from the real score. This is cheating: use it only as an upper bound |
 | `--think` | Qwen's thinking mode: slower, may be more accurate |
 | `--max-steps` | steps per task (default 10, as in the original code) |
-| `--website` | another WebArena site; set `WA_SHOPPING`, `WA_GITLAB`, ... |
+| `--limit`, `--tasks` | only the first N tasks / only these task numbers |
+| `--name` | name of the results folder |
+| `--website` | the WebArena site; the job files set it |
 
 ## Differences from the original code
 
-These apply to the baseline and to AWM alike, so comparing the two is fair. Don't compare the
+The baseline and AWM share the same agent, sites and scorer, so comparing the two is fair. Don't compare the
 numbers directly with the paper's GPT-4 results.
 
 - The judge's verdicts reach the memory. In the original `pipeline.py`, the judge and `induce_prompt.py` use different file names by default, so they don't.
 - Memory starts empty. The original ships with example solutions already filled in.
 - Pages are text only; no screenshots. Repeated text is removed, and only the middle of very long pages is cut.
-- The Reddit site is the smaller official image from WebArena-Verified (4.6 GB instead of about 50 GB).
+- The sites are the smaller images from WebArena-Verified.
 - The agent can also open a URL, go back, and report a task as impossible.
 - The agent sees its earlier reasoning, not only its earlier actions.
-- The judge reads the final page, not only the agent's last thought.
+- The judge reads the final page, as well as the agent's last thought and response. Its explanation is saved as `judge_said`.
 - Memory keeps the shortest success per task template, and is rebuilt only when that changes.
-- Where WebArena's scorer calls GPT-4 (2 of the 106 Reddit tasks, 118 of all 812), the local model answers instead.
-- Only tasks that use a single website are run (106 for Reddit).
+- Where WebArena's scorer calls GPT-4 (2 Reddit, 26 CMS and 34 Shopping tasks), the local model answers instead. It is called only when the agent has answered: BrowserGym otherwise scores a placeholder, which can give false successes.
+- On Shopping and CMS, the agent waits until the page's lists are loaded.
+- Only tasks that use a single website are run. GitLab was not tried: its image is large (22 GB). The map needs about 60 GB of extra data.
 
 Tasks run one at a time on purpose: BrowserGym lists each Reddit task as depending on the one before it.
 

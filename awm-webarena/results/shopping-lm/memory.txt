@@ -1,0 +1,91 @@
+Based on the provided tasks and actions, here are the extracted common workflows:
+
+**Workflow 1: Navigate to Account and Order History**
+<reason>
+To access order details, history, or account-specific information, the user must first navigate to the "My Account" section. This is typically the starting point for any task involving order status, dates, or spending.
+</reason>
+<action>
+click('227')
+</action>
+
+<reason>
+Once in the account section, the user needs to access the full list of orders to find specific dates, statuses, or items not visible in the "Recent Orders" summary. This requires clicking the "My Orders" link in the sidebar.
+</reason>
+<action>
+click('1843')
+</action>
+
+**Workflow 2: Search for a Product**
+<reason>
+To find a specific product (e.g., "Canon photo printer", "Sony Bluetooth headphones"), the user utilizes the search functionality on the homepage. The first step is to fill the search input field with the desired query.
+</reason>
+<action>
+fill('413', '<search_query>')
+</action>
+
+<reason>
+After entering the search term, the user must execute the search by clicking the search button to display the relevant product listings.
+</reason>
+<action>
+click('418')
+</action>
+
+**Workflow 3: Navigate to a Specific Category**
+<reason>
+To browse products within a specific category (e.g., "Home & Kitchen", "Health & Household"), the user first hovers over the main category menu item to reveal its subcategories.
+</reason>
+<action>
+hover('<category_id>')
+</action>
+
+<reason>
+After revealing the subcategories, the user clicks on the specific subcategory link (e.g., "Storage & Organization", "Health Care") to navigate to that section.
+</reason>
+<action>
+click('<subcategory_id>')
+</action>
+
+**Workflow 4: View Product Details and Reviews**
+<reason>
+To analyze customer feedback or specific product details, the user first clicks on the product link from the search results or category listing to open the product detail page.
+</reason>
+<action>
+click('<product_id>')
+</action>
+
+<reason>
+On the product detail page, the user expands the reviews section by clicking the "Reviews" link or tab to view customer comments, ratings, and criticisms.
+</reason>
+<action>
+click('<reviews_id>')
+</action>
+
+**Workflow 5: Sort Products by Price (Descending)**
+<reason>
+To find the most expensive product in a category, the user first selects "Price" from the sort options dropdown to change the sorting criteria from the default (usually Position or Relevance).
+</reason>
+<action>
+select_option('<sort_id>', 'Price')
+</action>
+
+<reason>
+After selecting "Price", the products are often sorted in ascending order. To find the most expensive item, the user clicks the "Set Descending Direction" link to reverse the sort order.
+</reason>
+<action>
+click('<descending_sort_id>')
+</action>
+
+**Workflow 6: Analyze Order Details for Specific Items**
+<reason>
+To verify if a specific item (e.g., "bread olive", "fake tree") was purchased in a specific order, the user clicks the "View Order" link for the relevant order number found in the order history table.
+</reason>
+<action>
+click('<view_order_id>')
+</action>
+
+<reason>
+After viewing the order details, the user scans the item list to confirm the presence of the target item and extracts the price or quantity information.
+</reason>
+<action>
+send_msg_to_user('<item_analysis_result>')
+</action>

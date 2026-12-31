@@ -23,6 +23,26 @@ def setup(site):
 
     # A few tasks are scored by GPT-4 in WebArena; use the local model instead.
     helper_functions.generate_from_openai_chat_completion = lambda messages, **_: chat(messages, 768)
+    score_only_answers()
+
+
+def score_only_answers():
+    """BrowserGym scores after every action, with "whatever" as the answer when the agent has not answered yet.
+    The model that scores can accept it, which ends the task with a false success: score such steps 0."""
+    from webarena.browser_env.actions import ActionTypes
+    from webarena.evaluation_harness.evaluators import StringEvaluator
+
+    official = StringEvaluator.__call__
+    if getattr(official, "only_answers", False):
+        return
+
+    def score(self, trajectory, *args, **kwargs):
+        if trajectory[-1]["action_type"] != ActionTypes.STOP:
+            return 0.0
+        return official(self, trajectory, *args, **kwargs)
+
+    score.only_answers = True
+    StringEvaluator.__call__ = score
 
 
 def load_tasks(site):

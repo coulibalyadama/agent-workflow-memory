@@ -1,0 +1,8 @@
+{
+  "model": "Qwen3.5-9B-Q8_0",
+  "website": "shopping",
+  "memory": "lm",
+  "judge": "model",
+  "max_steps": 10,
+  "think": false
+}
