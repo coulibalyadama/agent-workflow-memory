@@ -1,7 +1,25 @@
-tqdm
-numpy
-openai
+
+# Core dependencies
+numpy==2.4.6
+pandas==2.2.3
+tqdm==4.67.3
+lxml==6.2.1
+matplotlib==3.10.0
+ijson==3.6.0
+
+# Original AWM backend
+openai==2.54.0
 backoff==2.2.1
-tiktoken
-lxml==4.9.3
-matplotlib
+tiktoken==0.14.0
+
+# Local Qwen backend
+torch==2.14.1
+transformers==5.24.1
+accelerate==1.16.0
+huggingface_hub==1.33.0
+bitsandbytes==0.51.0
+safetensors==0.8.0
+
+# Workflow-based candidate reranking
+sentence-transformers==5.7.0
+scikit-learn==1.6.1
