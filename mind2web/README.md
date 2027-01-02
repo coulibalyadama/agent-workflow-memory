@@ -16,6 +16,9 @@ The main objectives are to:
 - Analyze potential workflow rigidity.
 - Investigate flexible workflow augmentation.
 - Explore workflow-guided candidate element reranking.
+- Isolate the contribution of abstract workflows through a workflows-only ablation.
+- Investigate the trade-off between action prediction performance and prompt token consumption.
+- Verify experimental comparability through task alignment and actual prompt composition analysis.
 
 ## 2. Original paper and implementation
 
@@ -43,6 +46,12 @@ mind2web/
 │       └── cross_generalization/
 ├── prompt/
 ├── results/
+│   └── workflows_only/
+│       ├── pilot_imdb/
+│       ├── extended_cross_task/
+│       ├── cross_website/
+│       ├── cross_domain/
+│       └── analysis/
 ├── utils/
 │   ├── data.py
 │   ├── env.py
@@ -58,6 +67,7 @@ mind2web/
 ├── run_offline.py
 ├── requirements.txt
 ├── AWM_Offline.ipynb
+├── AWM_Workflows_Only.ipynb
 └── README.md
 ```
 
@@ -67,7 +77,7 @@ mind2web/
 | `data/memory/` | Concrete demonstration memory |
 | `data/metadata/` | Dataset selection manifests and workflow assignments |
 | `prompt/` | Workflow induction instructions and demonstrations |
-| `results/` | Original aggregate experimental results and independent IMDb reproducibility validation results |
+| `results/` | Original aggregate experimental results, independent IMDb reproducibility validation and workflows-only ablation results |
 | `utils/` | Data processing, model initialization and language model utilities |
 | `workflow/` | Induced workflows and flexible workflow variants |
 | `memory.py` | Core agent evaluation and metric computation |
@@ -75,6 +85,7 @@ mind2web/
 | `prepare_data.py` | Dataset downloading and evaluation data preparation |
 | `run_offline.py` | Standalone offline inference and evaluation runner |
 | `AWM_Offline.ipynb` | Complete experimental methodology, development procedures and additional experimental investigations |
+| `AWM_Workflows_Only.ipynb` | Workflows-only ablation implementation, experimental methodology, prompt verification and token efficiency analysis |
 
 ## 4. Environment and installation
 
@@ -187,21 +198,37 @@ The standalone evaluation runner uses the provided induced workflows. Regenerati
 
 ## 7. Experimental configurations
 
-The main comparison evaluates two configurations:
+## 7. Experimental configurations
 
-### Baseline
+The experimental investigation considers three main memory configurations:
+
+### Baseline (`baseline`)
 
 The agent uses concrete retrieved demonstrations without induced workflow memory.
 
-### AWM Offline
+### Standard AWM Offline (`awm`)
 
 The agent uses the same concrete demonstration retrieval mechanism, augmented with induced workflow memory.
 
-Both configurations use the same language model, candidate filtering settings and evaluation tasks.
+### Workflows-only AWM (`awm_only`)
 
-This isolates the addition of induced workflow memory within our adapted implementation.
+The agent uses the same induced workflow memory as standard AWM, but concrete demonstration retrieval is disabled by setting `retrieve_top_k = 0`.
 
-Unlike the original paper's comparison involving the replacement of retrieved examples with workflows, our implementation retains concrete exemplar retrieval in both configurations.
+| Configuration | Concrete demonstration retrieval | Abstract workflow memory |
+|---|---|---|
+| Baseline | Enabled | No |
+| Standard AWM | Enabled | Yes |
+| Workflows-only AWM | Disabled | Yes |
+
+All three configurations use the same language model, candidate filtering settings and evaluation tasks within each experimental setting.
+
+The three-way comparison enables the investigation of:
+
+- **Baseline vs. standard AWM:** the contribution of adding abstract workflows to concrete demonstrations.
+- **Standard AWM vs. workflows-only AWM:** the contribution of retaining concrete demonstrations alongside abstract workflows.
+- **Baseline vs. workflows-only AWM:** the effect of replacing concrete demonstrations with abstract workflows.
+
+The third comparison is conceptually closer to the original paper's replacement of retrieved examples with workflows, although differences in models, datasets and experimental protocols prevent an exact replication.
 
 ### Shared inference settings
 
@@ -212,7 +239,7 @@ Unlike the original paper's comparison involving the replacement of retrieved ex
 | Temperature | 0.0 |
 | Top candidate elements | 5 |
 | Previous candidate elements | 3 |
-| Retrieved concrete demonstrations | 1 |
+| Maximum retrieved concrete demonstrations | 1 for baseline and standard AWM; 0 for workflows-only AWM |
 | Random seed | 42 |
 | Seed reset | Per evaluation task |
 | Prompt token budget | 8,192 |
@@ -279,7 +306,29 @@ python run_offline.py --experiment cross_domain --configuration baseline
 python run_offline.py --experiment cross_domain --configuration awm
 ```
 
-### 8.6. Generated results
+### 8.6. Workflows-only ablation
+
+The workflows-only configuration uses the same induced workflows and evaluation settings as standard AWM, with concrete demonstration retrieval disabled.
+
+Prepare the corresponding evaluation datasets as described in Section 5, then execute:
+
+```bash
+python run_offline.py --experiment pilot_imdb --configuration awm_only
+
+python run_offline.py --experiment extended_cross_task --configuration awm_only
+
+python run_offline.py --experiment cross_website --configuration awm_only
+
+python run_offline.py --experiment cross_domain --configuration awm_only
+```
+
+The IMDb pilot uses the dataset prepared for the extended cross-task experiment.
+
+The baseline and standard AWM commands described above can be used to reproduce the three-way comparison.
+
+The original aggregate ablation results and token efficiency analysis are available under `results/workflows_only/`.
+
+### 8.7. Generated results
 
 The standalone runner saves reproduced results under:
 
@@ -313,30 +362,36 @@ All metrics are reported as percentages.
 | Experiment | Configuration | EA | AF1 | SSR | TSR |
 |---|---|---:|---:|---:|---:|
 | IMDb pilot | Baseline | 35.29 | 55.88 | 29.41 | 0.00 |
-| IMDb pilot | AWM Offline | 47.06 | 52.94 | 41.18 | 0.00 |
+| IMDb pilot | Standard AWM | 47.06 | 52.94 | 41.18 | 0.00 |
+| IMDb pilot | Workflows-only AWM | 41.18 | 47.06 | 41.18 | 0.00 |
 | Extended cross-task | Baseline | 44.40 | 56.16 | 36.68 | 2.27 |
-| Extended cross-task | AWM Offline | 50.19 | 57.93 | 42.08 | 2.27 |
+| Extended cross-task | Standard AWM | 50.19 | 57.93 | 42.08 | 2.27 |
+| Extended cross-task | Workflows-only AWM | 40.15 | 49.85 | 33.20 | 0.00 |
 | Cross-website | Baseline | 30.74 | 40.23 | 23.38 | 1.13 |
-| Cross-website | AWM Offline | 30.88 | 40.08 | 23.53 | 0.56 |
+| Cross-website | Standard AWM | 30.88 | 40.08 | 23.53 | 0.56 |
+| Cross-website | Workflows-only AWM | 26.44 | 36.02 | 20.98 | 0.00 |
 | Cross-domain | Baseline | 31.37 | 41.71 | 25.81 | 0.64 |
-| Cross-domain | AWM Offline | 30.30 | 40.30 | 25.31 | 0.42 |
+| Cross-domain | Standard AWM | 30.30 | 40.30 | 25.31 | 0.42 |
+| Cross-domain | Workflows-only AWM | 28.27 | 37.72 | 24.34 | 0.00 |
 
-### Step success rate improvement
+### Step success rate comparison
 
-| Evaluation setting | Baseline | AWM Offline | Difference |
-|---|---:|---:|---:|
-| IMDb pilot | 29.41% | 41.18% | +11.76 pp |
-| Extended cross-task | 36.68% | 42.08% | +5.41 pp |
-| Cross-website | 23.38% | 23.53% | +0.15 pp |
-| Cross-domain | 25.81% | 25.31% | -0.50 pp |
+| Evaluation setting | Baseline | Standard AWM | Workflows-only AWM | Standard AWM vs. baseline | Workflows-only vs. baseline |
+|---|---:|---:|---:|---:|---:|
+| IMDb pilot | 29.41% | 41.18% | 41.18% | +11.76 pp | +11.76 pp |
+| Extended cross-task | 36.68% | 42.08% | 33.20% | +5.41 pp | -3.47 pp |
+| Cross-website | 23.38% | 23.53% | 20.98% | +0.15 pp | -2.40 pp |
+| Cross-domain | 25.81% | 25.31% | 24.34% | -0.50 pp | -1.47 pp |
 
 Percentage-point differences are calculated using unrounded metric values.
 
-The results indicate that offline workflow memory provides its clearest benefit when the induced workflows originate from the same websites as the evaluation tasks.
+Standard AWM provides its clearest benefit when the induced workflows originate from the same websites as the evaluation tasks.
 
 The improvement becomes negligible in the cross-website setting and slightly negative in the cross-domain setting.
 
-These observations suggest that workflow relevance and transferability may influence the effectiveness of workflow memory. However, the experiments do not establish a causal relationship.
+Workflows-only AWM achieves the same step success rate as standard AWM in the small IMDb pilot. However, it underperforms both baseline and standard AWM across all four evaluation metrics in the three larger evaluation settings.
+
+These results suggest that concrete demonstrations remain valuable when combined with abstract workflow memory under the evaluated conditions. Abstract workflows alone do not consistently compensate for the removal of concrete demonstrations. This finding is specific to our experimental setup and should not be generalized to other language models without further investigation.
 
 ## 11. Additional experimental investigations
 
@@ -400,6 +455,25 @@ The proposed reranking method does not improve candidate coverage under the eval
 
 This experiment evaluates candidate coverage only. Downstream language model inference using the reranked candidates was not conducted.
 
+### 11.5. Prompt token efficiency analysis
+
+Prompt token consumption was measured directly from inference logs using identical evaluation tasks, inference positions and non-memory context across the three configurations.
+
+| Evaluation setting | Baseline (avg. tokens) | Standard AWM (avg. tokens) | Workflows-only (avg. tokens) | Savings vs. standard AWM |
+|---|---:|---:|---:|---:|
+| IMDb pilot | 723.17 | 1,412.17 | 1,155.17 | 18.20% |
+| Extended cross-task | 1,798.10 | 2,447.21 | 1,497.62 | 38.80% |
+| Cross-website | 2,511.99 | 3,095.04 | 1,695.83 | 45.21% |
+| Cross-domain | 1,557.59 | 2,173.83 | 1,503.06 | 30.86% |
+
+Across the three main evaluation settings, excluding the overlapping IMDb pilot, workflows-only AWM reduces total prompt token consumption by **36.67% compared with standard AWM** and **15.84% compared with baseline**.
+
+For the quantized Qwen3.5-9B model, these savings come at the expense of predictive performance, revealing a trade-off between prompt efficiency and action prediction accuracy.
+
+These results quantify token savings rather than direct GPU memory or latency improvements.
+
+Detailed token consumption and experimental verification results are available under `results/workflows_only/analysis/`.
+
 ## 12. Reproducibility
 
 The repository provides:
@@ -414,7 +488,7 @@ The repository provides:
 - Induced workflow memories.
 - Original aggregate experimental results.
 - Standalone dataset preparation and inference scripts.
-- Experimental notebook documenting the complete experimental methodology.
+- Experimental notebooks documenting the offline implementation, additional investigations and workflows-only ablation.
 
 The original experiments were developed and executed progressively in Google Colab.
 
@@ -457,7 +531,7 @@ The reproduced aggregate results are available under:
 
 The independent validation was limited to the IMDb pilot experiment. The larger cross-task, cross-website and cross-domain experiments were not independently rerun. Matching aggregate metrics does not necessarily establish identical individual action predictions or guarantee reproducibility across different hardware and software environments.
 
-### Experimental notebook
+### Experimental notebooks
 
 The [AWM_Offline.ipynb](AWM_Offline.ipynb) notebook documents the complete experimental development of the adapted offline implementation, including:
 
@@ -469,11 +543,13 @@ The [AWM_Offline.ipynb](AWM_Offline.ipynb) notebook documents the complete exper
 - Flexible workflow augmentation.
 - Workflow-guided candidate reranking.
 
-The notebook preserves the original experimental methodology and historical development procedures. Cell outputs have been removed from the public version.
+The [AWM_Workflows_Only.ipynb](AWM_Workflows_Only.ipynb) notebook documents the workflows-only ablation, three-way performance comparisons, experimental verification and prompt token efficiency analysis.
 
-Some cells retain historical Google Drive paths and environment-specific operations. Consequently, the notebook is intended primarily as methodological documentation rather than a standalone notebook executable sequentially in a fresh environment.
+Both notebooks preserve the original experimental methodology and historical development procedures. Cell outputs have been removed from the public versions.
 
-For reproducible execution of the main inference experiments using the provided workflows, the standalone scripts and commands described in Section 8 are recommended.
+Some cells retain historical Google Drive paths and environment-specific operations. Consequently, the notebooks are intended primarily as methodological documentation rather than standalone notebooks executable sequentially in a fresh environment.
+
+For reproducible execution of the inference experiments using the provided workflows, the standalone scripts and commands described in Section 8 are recommended.
 
 ## 13. Limitations and differences from the original paper
 
@@ -485,22 +561,26 @@ The main differences and limitations include:
 - Limited computational resources.
 - Selected cross-task websites and a stratified cross-domain subset.
 - A restricted source workflow pool.
-- Concrete demonstration retrieval retained in both baseline and AWM configurations.
+- Concrete demonstration retrieval retained in the baseline and standard AWM configurations but disabled in the workflows-only ablation.
 - Evaluation using recorded observations and ground-truth action history.
 - A single experimental random seed.
 - No statistical significance testing across independent experimental runs.
 
 The reported improvements and regressions should therefore be interpreted as descriptive results under the evaluated experimental conditions.
 
+The workflows-only ablation provides a comparison conceptually closer to the original paper's replacement of concrete demonstrations with abstract workflows. Nevertheless, the findings remain specific to the quantized Qwen3.5-9B model and the evaluated experimental conditions. Their generalizability to other language models remains unverified.
+
 ## 14. Conclusion
 
-The experiments demonstrate that offline workflow memory can improve web agent action prediction within the evaluated cross-task setting.
+## 14. Conclusion
 
-However, the observed benefits do not consistently transfer to unfamiliar websites and domains.
+Standard offline AWM improves action prediction in the evaluated cross-task setting, but its benefits do not consistently transfer to unfamiliar websites and domains.
 
 Flexible workflow augmentation and workflow-guided candidate reranking do not provide additional overall improvements under the investigated configurations.
 
-These findings highlight the importance of workflow relevance, candidate filtering and generalization when integrating reusable procedural memory into web agents.
+For the quantized Qwen3.5-9B model, removing concrete demonstrations from workflow-augmented memory reduces predictive performance across the three main evaluation settings, despite reducing aggregate prompt token consumption by 36.67% compared with standard AWM.
+
+These findings highlight the importance of workflow relevance, candidate filtering and the trade-off between memory efficiency and predictive performance.
 
 ## 15. Citation and acknowledgment
 
