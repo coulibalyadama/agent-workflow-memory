@@ -1,0 +1,13 @@
+experiment,configuration,inference_calls,workflow_included,example_included
+cross_domain,awm,1559,1559,844
+cross_domain,awm_only,1559,1559,0
+cross_domain,baseline,1559,0,844
+cross_website,awm,710,710,710
+cross_website,awm_only,710,710,0
+cross_website,baseline,710,0,710
+extended_cross_task,awm,175,175,175
+extended_cross_task,awm_only,175,175,0
+extended_cross_task,baseline,175,0,175
+pilot_imdb,awm,12,12,12
+pilot_imdb,awm_only,12,12,0
+pilot_imdb,baseline,12,0,12
