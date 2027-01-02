@@ -1,0 +1,17 @@
+{
+  "experiment": "extended_cross_task",
+  "configuration": "awm_only",
+  "num_tasks": 44,
+  "num_actions": 259,
+  "element_accuracy": 40.15444015444015,
+  "action_f1": 49.84555984555985,
+  "step_success_rate": 33.204633204633204,
+  "task_success_rate": 0.0,
+  "correct_elements": 104,
+  "successful_steps": 86,
+  "successful_tasks": 0,
+  "skipped_tasks": 0,
+  "newly_evaluated_tasks": 44,
+  "newly_evaluated_actions": 259,
+  "elapsed_seconds_this_run": 910.3921188230001
+}

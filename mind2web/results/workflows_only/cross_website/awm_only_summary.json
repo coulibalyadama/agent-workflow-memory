@@ -1,0 +1,17 @@
+{
+  "experiment": "cross_website",
+  "configuration": "awm_only",
+  "num_tasks": 177,
+  "num_actions": 1373,
+  "element_accuracy": 26.438455935906774,
+  "action_f1": 36.022150545093005,
+  "step_success_rate": 20.975965040058266,
+  "task_success_rate": 0.0,
+  "correct_elements": 363,
+  "successful_steps": 288,
+  "successful_tasks": 0,
+  "skipped_tasks": 0,
+  "newly_evaluated_tasks": 177,
+  "newly_evaluated_actions": 1373,
+  "elapsed_seconds_this_run": 3474.2130018010002
+}

@@ -1,0 +1,2 @@
+experiment,configuration,num_tasks,num_actions,element_accuracy,action_f1,step_success_rate,task_success_rate,correct_elements,successful_steps,successful_tasks,skipped_tasks,newly_evaluated_tasks,newly_evaluated_actions,elapsed_seconds_this_run
+cross_domain,awm_only,471,3003,28.271728271728268,37.723147463407194,24.342324342324343,0.0,849,731,0,0,471,3003,7390.447032439999

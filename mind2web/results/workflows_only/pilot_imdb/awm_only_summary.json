@@ -1,0 +1,17 @@
+{
+  "experiment": "pilot_imdb",
+  "configuration": "awm_only",
+  "num_tasks": 5,
+  "num_actions": 17,
+  "element_accuracy": 41.17647058823529,
+  "action_f1": 47.05882352941176,
+  "step_success_rate": 41.17647058823529,
+  "task_success_rate": 0.0,
+  "correct_elements": 7,
+  "successful_steps": 7,
+  "successful_tasks": 0,
+  "skipped_tasks": 0,
+  "newly_evaluated_tasks": 5,
+  "newly_evaluated_actions": 17,
+  "elapsed_seconds_this_run": 327.81777705499997
+}

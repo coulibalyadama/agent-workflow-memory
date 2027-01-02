@@ -1,0 +1,2 @@
+experiment,configuration,num_tasks,num_actions,element_accuracy,action_f1,step_success_rate,task_success_rate,correct_elements,successful_steps,successful_tasks,skipped_tasks,newly_evaluated_tasks,newly_evaluated_actions,elapsed_seconds_this_run
+pilot_imdb,awm_only,5,17,41.17647058823529,47.05882352941176,41.17647058823529,0.0,7,7,0,0,5,17,327.81777705499997
