@@ -153,9 +153,17 @@ def get_settings(experiment, configuration):
             if key in config:
                 settings[key] = config[key]
 
-        settings["retrieve_top_k"] = (
-            config["configurations"][configuration]["retrieve_top_k"]
+        reference_configuration = (
+            "awm" if configuration == "awm_only"
+            else configuration
         )
+
+        settings["retrieve_top_k"] = (
+            config["configurations"][reference_configuration]["retrieve_top_k"]
+        )
+
+    if configuration == "awm_only":
+        settings["retrieve_top_k"] = 0
 
     if settings["model"] != MODEL_ID:
         raise ValueError("Configuration model does not match model loader.")
@@ -503,7 +511,7 @@ def main():
 
     parser.add_argument(
         "--configuration",
-        choices=["baseline", "awm", "awm_flexible"],
+        choices=["baseline", "awm", "awm_flexible", "awm_only"],
         required=True,
     )
 
